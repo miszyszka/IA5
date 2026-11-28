@@ -233,6 +233,14 @@
   "min_weeks": 26,
   "others": [
    {
+    "id": "100m48OCHrKOBBln7aHa",
+    "name": "zasięg wybicie",
+    "frozen": false,
+    "variant": 2,
+    "corr": 0.016,
+    "weeks": 105
+   },
+   {
     "id": "2W3eWBPjoorOBt24EX23",
     "name": "RSI 3",
     "frozen": false,
