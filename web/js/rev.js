@@ -4,7 +4,7 @@
 import { getJSON } from './data.js';
 import { saveWallet, watchWallet } from './fb.js';
 import {
-  applyTx, candleDay, checkTx, countdown, fmtRate, fmtWarsaw, inputValue, minConversionPln, money, nextDecisionMs,
+  applyTx, candleDay, checkDeposit, checkTx, countdown, fmtRate, fmtWarsaw, inputValue, isDeposit, minConversionPln, money, nextDecisionMs,
   normWallet, parseAmount, planConversions, verdictBadge, walletCSV, walletCurrencies, walletRows,
 } from './revlogic.js';
 import { $, download, h, num, store, toast } from './util.js';
@@ -16,7 +16,7 @@ const W = { data: normWallet(readLocal()), mode: 'nologin', err: null, unsub: nu
 const keyOf = (d) => JSON.stringify({ b: d.balances, t: d.tx });
 const hasData = (d) => d.tx.length > 0 || Object.values(d.balances).some((x) => x);
 
-const ui = { form: { from: 'PLN', fromAmt: '', to: '', toAmt: '', fee: '', feeCur: '' }, toHint: '', more: 10, allCur: false };
+const ui = { form: { from: 'PLN', fromAmt: '', to: '', toAmt: '', fee: '', feeCur: '' }, dep: { cur: 'PLN', amt: '' }, toHint: '', more: 10, allCur: false };
 const refs = {};   // komórki liczone na żywo (bez przebudowy pól, żeby nie gubić kursora)
 const zl = (x) => `${num(x, 2)} zł`;
 const day = (ts) => (ts ? fmtWarsaw(ts).slice(0, 10) : '—');
@@ -287,6 +287,63 @@ async function submit(st) {
   if (await persist()) toast('Zapisano. Stan konta zaktualizowany.', 'ok');
 }
 
+// ---------- dodatkowy kapitał (D-077) ----------
+
+function depositPanel(st) {
+  const codes = walletCurrencies(st);
+  if (!codes.includes(ui.dep.cur)) ui.dep.cur = codes[0] || 'PLN';
+  refs.depInfo = h('div', { class: 'rev-quote' });
+  const amt = h('input', { type: 'text', inputmode: 'decimal', class: 'amt', 'aria-label': 'Kwota wpłaty', placeholder: '0,00', value: ui.dep.amt,
+    oninput: (e) => { ui.dep.amt = e.target.value; e.target.classList.toggle('bad', Number.isNaN(parseAmount(e.target.value))); depQuote(); },
+    onkeydown: (e) => { if (e.key === 'Enter') submitDeposit(st); } });
+  const sel = h('select', { 'aria-label': 'Waluta wpłaty', onchange: (e) => { ui.dep.cur = e.target.value; depQuote(); } },
+    ...codes.map((c) => h('option', { value: c, selected: ui.dep.cur === c }, c)));
+  const p = panel('Dodatkowy kapitał', 'wpłaciłeś więcej pieniędzy na konto? dopisz je tutaj',
+    h('div', { class: 'txform' },
+      h('label', {}, 'Dopłacam', h('span', { class: 'pair' }, amt, sel)),
+      h('button', { class: 'btn accent', onclick: () => submitDeposit(st) }, 'Dodaj…')),
+    refs.depInfo);
+  depQuote();
+  return p;
+}
+
+function depQuote() {
+  const st = store.state.rev;
+  if (!refs.depInfo || !st) return;
+  const v = parseAmount(ui.dep.amt);
+  if (!v || Number.isNaN(v)) { refs.depInfo.replaceChildren(h('span', { class: 'muted' }, 'Kwota zwiększy saldo wybranej waluty, a plan przewalutowań przeliczy się od razu.')); return; }
+  const c = checkDeposit({ cur: ui.dep.cur, amt: v }, W.data.balances, st.last_px);
+  refs.depInfo.replaceChildren(...(c.ok
+    ? [h('div', { class: 'row wrap' }, h('span', {}, 'saldo ', h('b', {}, `${money(Number(W.data.balances[ui.dep.cur]) || 0, ui.dep.cur)} → ${money(c.after[ui.dep.cur], ui.dep.cur)}`)),
+      c.pln != null ? h('span', { class: 'muted' }, `≈ ${zl(c.pln)}`) : '')]
+    : c.errors.map((m) => h('div', { class: 'warnline' }, m))));
+}
+
+async function submitDeposit(st) {
+  const d = { cur: ui.dep.cur, amt: parseAmount(ui.dep.amt) ?? 0 };
+  const c = checkDeposit(d, W.data.balances, st.last_px);
+  if (!c.ok) { depQuote(); toast(c.errors[0], 'bad', 6000); return; }
+  const ok = await new Promise((resolve) => {
+    const done = (v) => { dlg.close(); resolve(v); };
+    const dlg = h('dialog', { class: 'modal small rev-confirm' },
+      h('h3', {}, 'Dodać ten kapitał do konta?'),
+      h('div', { class: 'leg big' }, h('b', {}, `+ ${money(d.amt, d.cur)}`)),
+      h('dl', {}, h('dt', {}, `stan ${d.cur}`), h('dd', {}, `${money(Number(W.data.balances[d.cur]) || 0, d.cur)} → ${money(c.after[d.cur], d.cur)}`),
+        h('dt', {}, 'wartość'), h('dd', {}, c.pln == null ? '—' : zl(c.pln))),
+      h('div', { class: 'row end' }, h('button', { class: 'btn ghost', onclick: () => done(false) }, 'Wróć'), h('button', { class: 'btn accent', onclick: () => done(true) }, 'Potwierdź i zapisz')));
+    dlg.addEventListener('close', () => { dlg.remove(); resolve(false); });
+    document.body.append(dlg);
+    dlg.showModal();
+  });
+  if (!ok) return;
+  const tx = { id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, at: Math.floor(Date.now() / 1000), type: 'dep', to: d.cur, toAmt: d.amt,
+    pxDay: candleDay(st.today?.ts), mkt: st.last_px?.[d.cur] ? { [d.cur]: st.last_px[d.cur] } : {} };
+  W.data = { ...W.data, balances: c.after, tx: [...W.data.tx, tx] };
+  ui.dep.amt = '';
+  render();
+  if (await persist()) toast('Dodano kapitał. Plan przewalutowań przeliczony.', 'ok');
+}
+
 // ---------- moje przewalutowania ----------
 
 function historyPanel() {
@@ -294,11 +351,12 @@ function historyPanel() {
   const shown = tx.slice(0, ui.more);
   const del = async (t) => {
     const back = applyTx(W.data.balances, t, -1);
+    if (isDeposit(t) && back[t.to] < -0.005) { toast(`Nie da się usunąć wpłaty: ${t.to} byłoby na minusie (część już przewalutowana). Najpierw usuń późniejsze przewalutowania.`, 'bad', 8000); return; }
     const ok = await new Promise((resolve) => {
       const done = (v) => { dlg.close(); resolve(v); };
-      const dlg = h('dialog', { class: 'modal small' }, h('h3', {}, 'Usunąć tę transakcję?'),
-        h('p', {}, `${money(t.fromAmt, t.from)} → ${money(t.toAmt, t.to)} z ${fmtWarsaw(t.at)}. Salda wrócą do stanu sprzed niej: `
-          + [...new Set([t.from, t.to, t.feeCur || t.from])].map((c) => money(back[c], c)).join(', ') + '.'),
+      const dlg = h('dialog', { class: 'modal small' }, h('h3', {}, isDeposit(t) ? 'Usunąć tę wpłatę?' : 'Usunąć tę transakcję?'),
+        h('p', {}, `${isDeposit(t) ? `wpłata ${money(t.toAmt, t.to)}` : `${money(t.fromAmt, t.from)} → ${money(t.toAmt, t.to)}`} z ${fmtWarsaw(t.at)}. Salda wrócą do stanu sprzed niej: `
+          + [...new Set([t.from, t.to, t.feeCur || t.from].filter(Boolean))].map((c) => money(back[c], c)).join(', ') + '.'),
         h('div', { class: 'row end' }, h('button', { class: 'btn ghost', onclick: () => done(false) }, 'Anuluj'), h('button', { class: 'btn danger', onclick: () => done(true) }, 'Usuń')));
       dlg.addEventListener('close', () => { dlg.remove(); resolve(false); });
       document.body.append(dlg);
@@ -309,14 +367,18 @@ function historyPanel() {
     render();
     persist();
   };
-  return panel('Moje przewalutowania', tx.length ? `${tx.length} · tylko to, co zapisałeś` : '',
+  return panel('Moje przewalutowania', tx.length ? `${tx.length} · tylko to, co zapisałeś (przewalutowania i wpłaty)` : '',
     tx.length ? h('div', { class: 'tablewrap' }, h('table', { class: 'data static compact' },
       h('thead', {}, h('tr', {}, ...['data', 'sprzedane', 'otrzymane', 'kurs', 'opłata', 'koszt wobec rynku', ''].map((l, i) => h('th', { class: i && i < 6 ? 'r' : '' }, l)))),
-      h('tbody', {}, ...shown.map((t) => h('tr', {},
+      h('tbody', {}, ...shown.map((t) => (isDeposit(t) ? h('tr', {},
+        h('td', { class: 'txt' }, fmtWarsaw(t.at)), h('td', { class: 'txt', colspan: 1 }, 'wpłata kapitału'), h('td', { class: 'r' }, `+ ${money(t.toAmt, t.to)}`),
+        h('td', { class: 'r' }, '—'), h('td', { class: 'r' }, '—'), h('td', { class: 'r' }, '—'),
+        h('td', { class: 'r' }, h('button', { class: 'btn ghost small icon', title: 'Usuń (cofa zmianę salda)', 'aria-label': 'Usuń wpłatę', onclick: () => del(t) }, '✕')))
+        : h('tr', {},
         h('td', { class: 'txt' }, fmtWarsaw(t.at)), h('td', { class: 'r' }, money(t.fromAmt, t.from)), h('td', { class: 'r' }, money(t.toAmt, t.to)),
         h('td', { class: 'r' }, fmtRate(t.from, t.to, t.toAmt / t.fromAmt)), h('td', { class: 'r' }, t.fee ? money(t.fee, t.feeCur || t.from) : '—'),
         h('td', { class: 'r' }, t.costPln == null ? '—' : `${num(t.costPln, 2)} zł`),
-        h('td', { class: 'r' }, h('button', { class: 'btn ghost small icon', title: 'Usuń (cofa zmianę salda)', 'aria-label': 'Usuń transakcję', onclick: () => del(t) }, '✕'))))))) : h('p', { class: 'muted' }, 'Jeszcze nic. Po wymianie w banku wpisz ją wyżej — tu zostanie ślad z kursem i opłatą.'),
+        h('td', { class: 'r' }, h('button', { class: 'btn ghost small icon', title: 'Usuń (cofa zmianę salda)', 'aria-label': 'Usuń transakcję', onclick: () => del(t) }, '✕')))))))) : h('p', { class: 'muted' }, 'Jeszcze nic. Po wymianie w banku wpisz ją wyżej — tu zostanie ślad z kursem i opłatą.'),
     h('div', { class: 'row between' },
       tx.length > ui.more ? h('button', { class: 'btn ghost small', onclick: () => { ui.more += 20; render(); } }, `Pokaż starsze (${tx.length - ui.more})`) : h('span'),
       tx.length ? h('button', { class: 'btn ghost small', onclick: () => download('rev-moje-przewalutowania.csv', walletCSV(W.data.tx), 'text/csv') }, 'Pobierz CSV') : ''));
@@ -335,7 +397,7 @@ function render() {
     return;
   }
   const red = res?.verdict?.color === 'red' ? h('div', { class: 'banner warn' }, 'Metoda nie pokonała równego podziału na sprawdzianie — kieruj się nią ostrożnie.') : '';
-  root.replaceChildren(header(st, res), err, red, accountPanel(st), formPanel(st), historyPanel());
+  root.replaceChildren(header(st, res), err, red, accountPanel(st), depositPanel(st), formPanel(st), historyPanel());
   quote();
 }
 

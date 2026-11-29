@@ -159,10 +159,25 @@ export function planConversions(view, minPln = minConversionPln(view.total)) {
 export function applyTx(balances, tx, sign = 1) {
   const b = { ...balances };
   const add = (c, x) => { b[c] = r6((Number(b[c]) || 0) + x); };
+  if (tx.type === 'dep') { add(tx.to, sign * tx.toAmt); return b; }   // D-077: wpłata dodatkowego kapitału — tylko przybywa
   add(tx.from, -sign * tx.fromAmt);
   if (tx.fee) add(tx.feeCur || tx.from, -sign * tx.fee);
   add(tx.to, sign * tx.toAmt);
   return b;
+}
+
+/** Wpłata dodatkowego kapitału (D-077): zapisana jak transakcja z `type: 'dep'` (bez zmiany reguł Firestore). */
+export const isDeposit = (t) => t?.type === 'dep';
+
+/** Sprawdzenie wpłaty przed zapisem: błędy, wartość w zł po kursie z zamknięcia i salda przed → po. */
+export function checkDeposit(d, balances, px) {
+  const errors = [];
+  if (!d.cur) errors.push('Wybierz walutę.');
+  if (!(d.amt > 0) || !Number.isFinite(d.amt)) errors.push('Wpisz kwotę wpłaty (większą od zera).');
+  const p = px?.[d.cur];
+  const pln = p && d.amt > 0 ? d.amt * p : null;
+  const after = errors.length ? null : applyTx(balances, { type: 'dep', to: d.cur, toAmt: d.amt });
+  return { ok: !errors.length, errors, pln, px: p ?? null, after };
 }
 
 /** „1 CHF = 4,8412 PLN” — w kierunku, w którym liczba jest ≥ 1. */
@@ -204,6 +219,7 @@ const n2 = (x, d) => (x == null ? '' : Number(x).toFixed(d));
 export function walletCSV(tx) {
   const head = 'data;sprzedane;waluta;otrzymane;waluta;oplata;waluta_oplaty;kurs;kurs_rynkowy;koszt_zl';
   const rows = [...(tx || [])].sort((a, b) => a.at - b.at).map((t) => {
+    if (isDeposit(t)) return [fmtWarsaw(t.at), '', '', n2(t.toAmt, decimals(t.to)), t.to, '', '', '', '', ''].join(';');   // wpłata kapitału
     const rate = t.toAmt / t.fromAmt, mkt = t.mkt?.[t.from] && t.mkt?.[t.to] ? t.mkt[t.from] / t.mkt[t.to] : null;
     return [fmtWarsaw(t.at), n2(t.fromAmt, decimals(t.from)), t.from, n2(t.toAmt, decimals(t.to)), t.to, n2(t.fee || 0, 2), t.feeCur || t.from,
       n2(rate, 6), n2(mkt, 6), n2(t.costPln, 2)].join(';');
@@ -215,6 +231,6 @@ export function walletCSV(tx) {
 export function normWallet(w) {
   const balances = {};
   for (const [k, v] of Object.entries(w?.balances || {})) if (/^[A-Z]{3}$/.test(k) && Number.isFinite(Number(v))) balances[k] = Number(v);
-  const tx = (Array.isArray(w?.tx) ? w.tx : []).filter((t) => t && t.from && t.to && t.fromAmt > 0 && t.toAmt > 0 && t.at);
+  const tx = (Array.isArray(w?.tx) ? w.tx : []).filter((t) => t && t.at && t.to && t.toAmt > 0 && (t.type === 'dep' || (t.from && t.fromAmt > 0)));
   return { balances, tx, updatedAt: w?.updatedAt || 0 };
 }

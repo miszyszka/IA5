@@ -1,7 +1,7 @@
 // node --test tests/web/rev.test.mjs — logika zakładki REV (D-063, D-074: moje konto)
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { applyTx, candleDay, checkTx, countdown, fmtRate, fmtWarsaw, inputValue, nextDecisionMs, normWallet, parseAmount, planConversions, verdictBadge, walletCSV, walletCurrencies, walletRows, warsawToUtc } from '../../web/js/revlogic.js';
+import { applyTx, candleDay, checkDeposit, checkTx, countdown, fmtRate, fmtWarsaw, inputValue, nextDecisionMs, normWallet, parseAmount, planConversions, verdictBadge, walletCSV, walletCurrencies, walletRows, warsawToUtc } from '../../web/js/revlogic.js';
 
 const utc = (s) => Date.parse(s);
 
@@ -102,4 +102,19 @@ test('CSV moich przewalutowań i naprawa zapisu', () => {
   const w = normWallet({ balances: { PLN: '12.5', bad: 3, EUR: 'x' }, tx: [...tx, { from: 'PLN' }] });
   assert.deepEqual(w.balances, { PLN: 12.5 });
   assert.equal(w.tx.length, 1);
+});
+
+test('dodatkowy kapitał (D-077): wpłata zwiększa saldo, cofa się, przechodzi CSV i naprawę zapisu', () => {
+  const dep = { id: 'd', at: 1795600000, type: 'dep', to: 'CHF', toAmt: 100 };
+  assert.deepEqual(applyTx({ PLN: 10 }, dep), { PLN: 10, CHF: 100 });
+  assert.deepEqual(applyTx({ PLN: 10, CHF: 100 }, dep, -1), { PLN: 10, CHF: 0 });
+  const c = checkDeposit({ cur: 'CHF', amt: 100 }, { CHF: 20 }, sys.last_px);
+  assert.ok(c.ok);
+  assert.equal(c.after.CHF, 120);
+  assert.ok(Math.abs(c.pln - 100 * sys.last_px.CHF) < 1e-9);
+  assert.ok(!checkDeposit({ cur: 'CHF', amt: 0 }, {}, sys.last_px).ok);
+  assert.ok(!checkDeposit({ cur: '', amt: 5 }, {}, sys.last_px).ok);
+  assert.equal(normWallet({ balances: {}, tx: [dep, { type: 'dep', to: 'CHF', toAmt: -1, at: 1 }] }).tx.length, 1);
+  const csv = walletCSV([dep]).trim().split('\n');
+  assert.ok(csv[1].includes(';100.00;CHF;'));
 });

@@ -5,6 +5,11 @@ Najnowsze na górze.
 
 ---
 
+### D-077 · 2026-11-29 · REV: dodatkowy kapitał jako wpłata w dzienniku konta
+- **Decyzja:** wpłata kapitału zapisywana w `wallet/rev.tx` jako `{type: "dep", to, toAmt, at, id}`; zwiększa saldo, wchodzi do historii i CSV, usuwalna.
+- **Powód:** Michał: w oknie REV musi być opcja dodania dodatkowego kapitału. Zapis w `tx` nie wymaga zmiany `firestore.rules` (`hasOnly balances, tx, updatedAt`).
+- **Odrzucone:** osobna lista `dep` (wymaga nowych reguł Firestore); ręczna edycja salda (brak śladu).
+
 ### D-076 · 2026-11-28 · Zakładka Zasięg: prognoza zasięgu ruchu 1/3/5 dni, ściśnięcie na H1, wybicie z TP = 3 × SL
 - **Decyzja (Michał: „zakładka, która będzie mierzyła i pokazywała przewidywany zakres ruchu… nie da się przewidzieć kierunku, ale można przewidzieć siłę ruchu… na świecach godzinowych sygnały do wejścia z TP 3 razy większym niż SL… stricte wybicia w górę lub w dół po konwergencjach”; wybory: SL za drugą stroną układu, TP 3× plus porównanie 2× i 4×):**
   1. **Prognoza zasięgu** — `ind.range_forecast(d, h)`: zasięg = max high − min low h następnych dni. Model HAR (Corsi 2009) na dziennych zakresach: log(zasięg ÷ h × śr. zakres 20) = β·[1, log dzień/20, log 5/20, log 60/20]; OLS na całej dotychczasowej historii pary, ale tylko z dni, których zasięg już się zrealizował (bez look-ahead — test cięć i zaburzenia przyszłości); pasmo 80% z odchylenia reszt (log-normalnie); pierwsze 250 dni bez prognozy. Do oceny: `ind.realized_range` (patrzy w przyszłość — tylko do pomiaru).

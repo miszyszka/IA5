@@ -2,6 +2,18 @@
 
 Aktualizowany na koniec każdej sesji (zasada G5 w `CLAUDE.md`).
 
+## 2026-11-29 — REV: dodatkowy kapitał (D-077), CLAUDE.md 0.70
+
+**Zrobione (na prośbę Michała: „w oknie REV musi też być opcja dodania dodatkowego kapitału”)**
+- Nowy panel **Dodatkowy kapitał** w zakładce REV (między „Moje waluty” a „Zapisz przewalutowanie”): kwota + waluta, podgląd „saldo przed → po” i wartość w zł, okno potwierdzenia.
+- Wpłata zwiększa saldo, a plan przewalutowań („Przepływy…”) i pierścień zgodności przeliczają się od razu.
+- Zapis jako element `tx` z `type: "dep"` — **bez zmiany reguł Firestore** i bez nowych pól; widoczne w „Moje przewalutowania” („wpłata kapitału”), w CSV, usuwalne (✕ cofa saldo; blokada, gdy waluta spadłaby poniżej zera).
+- Test: `tests/web/rev.test.mjs` (wpłata, cofnięcie, walidacja, CSV, naprawa zapisu).
+
+**Do zrobienia przez Michała:** `git pull` (strona wdroży się sama po pushu).
+
+**Znane ograniczenia:** brak „wypłaty” (usunięcie wpłaty cofa saldo); 2 testy `metrics.test.mjs` wymagają fixture z Pythona — w tej sesji go nie było, nie dotyczą REV.
+
 ## 2026-11-28 — zakładka Zasięg: prognoza zasięgu ruchu i wybicia z ściśnięcia (D-076), CLAUDE.md 0.69, STRATEGIE.md 0.53
 
 **Zrobione (na prośbę Michała: „zakładka, która pokazuje przewidywany zakres ruchu… sygnały wybicia po konwergencjach z TP 3 × SL”)**
