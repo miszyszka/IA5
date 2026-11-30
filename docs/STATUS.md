@@ -2,6 +2,10 @@
 
 Aktualizowany na koniec każdej sesji (zasada G5 w `CLAUDE.md`).
 
+## 2026-11-30 — strategia v3 mały TP na D1: powrót po odjechaniu od średniej, CLAUDE.md 0.74
+
+- v2 (kierunek z nachylenia SMA, 8/12/16) 🔴: wejścia na końcu ruchów, serie strat. Zrobione: `strategies/examples/eurusd_d1_maly_tp_powrot.py` (20 lat D1, z-score 10 dni, filtr ER albo SMA100). Następne: liczenie na Macu.
+
 ## 2026-11-30 — strategia v2 EUR/USD 8/12/16 z kierunkiem z SMA D1, PYRAMID do 70 (D-080), CLAUDE.md 0.73
 
 - Zrobione: `strategies/examples/eurusd_3x_tp_trend_sma.py` (v1 🔴: brak przewagi, wynik zależał od trendu). Następne: liczenie na Macu po `git pull`.
