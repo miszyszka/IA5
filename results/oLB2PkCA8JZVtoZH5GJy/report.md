@@ -1,6 +1,6 @@
 # Raport strategii: z szerokiego przeszukania
 
-Run `20261130-210242` · silnik 0.15.0 · kod `0e48d96b398f1927` · dane `45a42787bd6103ca`
+Run `20261130-214542` · silnik 0.15.0 · kod `0e48d96b398f1927` · dane `45a42787bd6103ca`
 
 ## Werdykt: 🟢 ZIELONY — wszystkie testy zaliczone
 
@@ -25,7 +25,7 @@ Trend 20-dniowy w przeszukaniu NIE działał — tylko 60–250 dni. Wersje = ś
 
 - Pary: AUDUSD, EURGBP, EURJPY, EURUSD, GBPUSD, USDCAD, USDCHF, USDJPY; świece D1 od 1996-10-30 do 2026-11-27; źródło: yahoo.
 
-- In-sample do 2019-05-21, out-of-sample (ostatnie 25%) od tej daty. Ranking i wybór wariantu tylko po IS. OOS tego okresu widziało już 9 wersji kodu strategii i 15 kandydatów eksploracji; ta strategia: 1 wersji. To dużo — OOS traci czystość; prawdziwym testem jest forward od zamrożenia (W4).
+- In-sample do 2019-05-21, out-of-sample (ostatnie 25%) od tej daty. Ranking i wybór wariantu tylko po IS. OOS tego okresu widziało już 10 wersji kodu strategii i 15 kandydatów eksploracji; ta strategia: 1 wersji. To dużo — OOS traci czystość; prawdziwym testem jest forward od zamrożenia (W4).
 
 - Świece dzienne (D-058): sygnał na zamknięciu dnia (północ w Londynie), wejście na open następnego dnia; okno B11 nie dotyczy; wyjście na dowolnej świecy, także po nocy i weekendzie (D-032). TP i SL w tej samej świecy: przyjęty SL (pesymistycznie — świece D1 nie mówią, co padło pierwsze; transakcja z flagą `ambiguous`, B5) — na świecach dziennych ten pesymizm jest większy niż na H1: ciasne TP/SL w ATR dziennym często mieszczą się w jednej świecy..
 
@@ -512,7 +512,12 @@ Dni = dni kalendarzowe od wejścia (open świecy) do wyjścia. Pozycja **OTWARTA
 
 - **Noce (swap pominięty, O5)**: średnio 18.6 nocy na transakcję, 100% transakcji przez 21:00 UTC; wynik netto przy koszcie nocy 0,5 pipsa: 40.86, 1 pips: 31.58 pips/transakcję.
 
-- **Korelacja z innymi strategiami** (D-075, tygodniowe sumy R najlepszego wariantu, min. 26 wspólnych tygodni): z szerokiego przeszukania +1.00, RSI jedna para -0.23, daily -0.21, Alma v.1 -0.21, simple -0.20, RSI 3 -0.18, Powrót -0.17 (zamrożona), Simple v2 +0.15. Niska (|r| < 0,3) = dobry składnik księgi.
+- **Korelacja z innymi strategiami** (D-075, tygodniowe sumy R najlepszego wariantu, min. 26 wspólnych tygodni): z szerokiego przeszukania +1.00, RSI jedna para -0.23, daily -0.21, 2 -0.21, Alma v.1 -0.21, simple -0.20, RSI 3 -0.18, Powrót -0.17 (zamrożona). Niska (|r| < 0,3) = dobry składnik księgi.
+
+## Forward test od zamrożenia (W4, D-056)
+
+- Zamrożona 2026-11-30; oceniany wariant: poziomy TP/SL ze strategii, max 20 (zamrożony, nie ranking); oczekiwanie sprzed zamrożenia: 50.13 pips / 0.41 R na transakcję (363 transakcji).
+- Jeszcze żadnej transakcji od zamrożenia.
 
 ## Znane ograniczenia
 
