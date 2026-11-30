@@ -1,6 +1,6 @@
 # Raport strategii: Powrót
 
-Run `20261130-175914` · silnik 0.15.0 · kod `12864a1b4312df32` · dane `7d10ec1bc1089273`
+Run `20261130-210159` · silnik 0.15.0 · kod `12864a1b4312df32` · dane `90d4764c970813b7`
 
 ## Werdykt: 🟡 ŻÓŁTY — zaliczone 4 z 5 testów
 
@@ -397,7 +397,7 @@ Dni = dni kalendarzowe od wejścia (open świecy) do wyjścia. Pozycja **OTWARTA
 
 ## Walidacja
 
-- **Benchmark losowych wejść** (1000 losowań, te same pary, kierunki i wyjście): wynik 10.44 pips/transakcję, percentyl **100.0** (losowe: 5%=-6.83, mediana=-1.85, 95%=2.88).
+- **Benchmark losowych wejść** (1000 losowań, te same pary, kierunki i wyjście): wynik 10.44 pips/transakcję, percentyl **100.0** (losowe: 5%=-6.45, mediana=-1.78, 95%=3.26).
 
 - **Deflated Sharpe Ratio**: 0.701 (Sharpe na transakcję 0.215, próg przy 5 próbach 0.160).
 
@@ -413,7 +413,7 @@ Dni = dni kalendarzowe od wejścia (open świecy) do wyjścia. Pozycja **OTWARTA
 
 - **Noce (swap pominięty, O5)**: średnio 1.6 nocy na transakcję, 64% transakcji przez 21:00 UTC; wynik netto przy koszcie nocy 0,5 pipsa: 9.66, 1 pips: 8.87 pips/transakcję.
 
-- **Korelacja z innymi strategiami** (D-075, tygodniowe sumy R najlepszego wariantu, min. 26 wspólnych tygodni): Powrót v2 jedna para +0.79, Strategia 5 +0.34, Gigant -0.22, D5 -0.21, RSI - Dzienne v.1 +0.20, 4H -0.20, power of 3 -0.20, codzienna +0.16. Niska (|r| < 0,3) = dobry składnik księgi.
+- **Korelacja z innymi strategiami** (D-075, tygodniowe sumy R najlepszego wariantu, min. 26 wspólnych tygodni): Powrót v2 jedna para +0.79, Strategia 5 +0.34, Gigant -0.22, D5 -0.21, RSI - Dzienne v.1 +0.20, 4H -0.20, power of 3 -0.20, z szerokiego przeszukania -0.17. Niska (|r| < 0,3) = dobry składnik księgi.
 
 ## Forward test od zamrożenia (W4, D-056)
 
