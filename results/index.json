@@ -1,6 +1,38 @@
 {
  "strategies": [
   {
+   "id": "Tcb2A4lLlCETYqwuN13l",
+   "name": "12:00",
+   "run_id": "20261130-173521",
+   "created": 1796060121,
+   "verdict": "red",
+   "verdict_note": "brak przewagi",
+   "n_variants": 36,
+   "hypothesis": "Codziennie o 12:00 czasu polskiego otwieramy na EUR/USD pozycję long i pozycję short (0,01 lota ≈ 39 USD depozytu).\nKażda ma tylko mały cel zysku (TP w pipsach) i nie ma stopu cenowego — gdy w ciągu ok. 4 tygodni nie dojdzie do TP,\nzamykamy po cenie rynkowej. Szukamy TP, przy którym suma zysków z celów przewyższa straty z pozycji zamykanych po czasie\n(EUR/USD przez większość czasu oscyluje, więc mały cel zwykle zostaje osiągnięty w kilka dni).",
+   "pairs": [
+    "AUDUSD",
+    "EURGBP",
+    "EURJPY",
+    "EURUSD",
+    "GBPUSD",
+    "USDCAD",
+    "USDCHF",
+    "USDJPY"
+   ],
+   "data_from": 1730073600,
+   "data_to": 1796054400,
+   "source": "yahoo",
+   "engine_version": "0.15.0",
+   "best_exit": "poziomy TP/SL ze strategii, max 240",
+   "is_mean_r": 0.272238,
+   "oos_mean_r": -3.145273,
+   "oos_mean_pips": -26.477146,
+   "oos_trades": 126,
+   "demo": false,
+   "timeframe": "H1",
+   "d1_background": true
+  },
+  {
    "id": "wSKI1vQ0WgIVXq2m53BL",
    "name": "Powrót",
    "run_id": "20261130-173500",
