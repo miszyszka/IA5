@@ -2,6 +2,10 @@
 
 Aktualizowany na koniec każdej sesji (zasada G5 w `CLAUDE.md`).
 
+## 2026-11-30 — szerokie przeszukanie D1 (230 tys. reguł + 8 tys. drążenia), strategia „cofnięcie w trendzie waluty”, CLAUDE.md 0.75
+
+- v3 mały TP (EUR/USD, z-score) — do policzenia. Zrobione: `research/szukanie_d1/` (ocena miesięczna, przebiegi zerowe: 19 vs mediana 0), `strategies/examples/cofniecie_w_trendzie_waluty.py`. Lata 2022–2026 otwarte raz: 12/12 wersji dodatnich, przewaga ~½ z IS. Następne: liczenie na Macu, zamrożenie i forward.
+
 ## 2026-11-30 — strategia v3 mały TP na D1: powrót po odjechaniu od średniej, CLAUDE.md 0.74
 
 - v2 (kierunek z nachylenia SMA, 8/12/16) 🔴: wejścia na końcu ruchów, serie strat. Zrobione: `strategies/examples/eurusd_d1_maly_tp_powrot.py` (20 lat D1, z-score 10 dni, filtr ER albo SMA100). Następne: liczenie na Macu.
