@@ -273,12 +273,20 @@
     "weeks": 107
    },
    {
+    "id": "5p5m9UJoTpvtT9Je54VF",
+    "name": "daily",
+    "frozen": false,
+    "variant": 13,
+    "corr": -0.008,
+    "weeks": 102
+   },
+   {
     "id": "6wzKUigQvRVkWOImnKtK",
     "name": "D4",
-    "frozen": false,
+    "frozen": true,
     "variant": 0,
     "corr": 0.048,
-    "weeks": 107
+    "weeks": 109
    },
    {
     "id": "7V4brQfDOVLvr8QEYMcX",
@@ -367,6 +375,14 @@
     "variant": 943,
     "corr": -0.078,
     "weeks": 106
+   },
+   {
+    "id": "Tcb2A4lLlCETYqwuN13l",
+    "name": "12:00",
+    "frozen": false,
+    "variant": 13,
+    "corr": -0.01,
+    "weeks": 109
    },
    {
     "id": "YDcZPsJ371jeFuIZjE43",
