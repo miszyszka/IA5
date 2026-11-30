@@ -1,16 +1,16 @@
 # Raport strategii: D4
 
-Run `20261111-113756` · silnik 0.13.0 · kod `eacbc8e0c92d8c83` · dane `3197cf8521901cb3`
+Run `20261130-174403` · silnik 0.15.0 · kod `eacbc8e0c92d8c83` · dane `45a42787bd6103ca`
 
 ## Werdykt: 🟢 ZIELONY — wszystkie testy zaliczone
 
 | test | wynik | wartość |
 |---|---|---|
-| expectancy netto OOS > 0 | ✔ | 516.07 |
+| expectancy netto OOS > 0 | ✔ | 530.64 |
 | percentyl benchmarku ≥ 95 | ✔ | 100.00 |
 | PBO < 0,3 | nie dotyczy | — |
 | DSR ≥ 0,95 | ✔ | 1.00 |
-| dodatni przy spreadzie ×1,5 | ✔ | 648.31 |
+| dodatni przy spreadzie ×1,5 | ✔ | 634.53 |
 
 ## Hipoteza
 
@@ -23,9 +23,9 @@ Hipoteza zapisana PRZED liczeniem.
 
 ## Dane i model wykonania
 
-- Pary: AUDUSD, EURGBP, EURJPY, EURUSD, GBPUSD, USDCAD, USDCHF, USDJPY; świece D1 od 1996-10-30 do 2026-11-10; źródło: yahoo.
+- Pary: AUDUSD, EURGBP, EURJPY, EURUSD, GBPUSD, USDCAD, USDCHF, USDJPY; świece D1 od 1996-10-30 do 2026-11-27; źródło: yahoo.
 
-- In-sample do 2019-05-09, out-of-sample (ostatnie 25%) od tej daty. Ranking i wybór wariantu tylko po IS.
+- In-sample do 2019-05-21, out-of-sample (ostatnie 25%) od tej daty. Ranking i wybór wariantu tylko po IS. OOS tego okresu widziało już 6 wersji kodu strategii i 15 kandydatów eksploracji; ta strategia: 1 wersji. To dużo — OOS traci czystość; prawdziwym testem jest forward od zamrożenia (W4).
 
 - Świece dzienne (D-058): sygnał na zamknięciu dnia (północ w Londynie), wejście na open następnego dnia; okno B11 nie dotyczy; wyjście na dowolnej świecy, także po nocy i weekendzie (D-032). TP i SL w tej samej świecy: przyjęty SL (pesymistycznie — świece D1 nie mówią, co padło pierwsze; transakcja z flagą `ambiguous`, B5) — na świecach dziennych ten pesymizm jest większy niż na H1: ciasne TP/SL w ATR dziennym często mieszczą się w jednej świecy..
 
@@ -33,21 +33,23 @@ Hipoteza zapisana PRZED liczeniem.
 
 - Dokładanie (D-034): do 10 pozycji naraz w parze, tylko w jednym kierunku; każda pozycja ma własne TP i limit czasu, wyjście wskaźnikowe zamyka wszystkie naraz. Waga pozycji (|sygnał|) mnoży depozyt w symulacji kapitału; pipsy, R, ranking, DSR, PBO i benchmark losowy liczone są na pozycję, bez wag.
 
-- Świece H1 Yahoo po warstwie czyszczenia (D8, D-039): AUDUSD: odrzucone 148, uzupełnione 0 (luki ≤ 3 h), 0 przerw w danych (0 h); EURGBP: odrzucone 69, uzupełnione 0 (luki ≤ 3 h), 0 przerw w danych (0 h); EURJPY: odrzucone 235, uzupełnione 0 (luki ≤ 3 h), 1 przerw w danych (17 h); EURUSD: odrzucone 130, uzupełnione 0 (luki ≤ 3 h), 3 przerw w danych (20 h); GBPUSD: odrzucone 105, uzupełnione 0 (luki ≤ 3 h), 1 przerw w danych (3 h); USDCAD: odrzucone 117, uzupełnione 0 (luki ≤ 3 h), 0 przerw w danych (0 h); USDCHF: odrzucone 104, uzupełnione 0 (luki ≤ 3 h), 0 przerw w danych (0 h); USDJPY: odrzucone 278, uzupełnione 0 (luki ≤ 3 h), 6 przerw w danych (29 h). Transakcja nachodząca na przerwę w danych albo na świecę uzupełnioną jest anulowana; weekendy, święta i godziny, których brakuje we wszystkich parach, nie są przerwą (B12).
+- Świece H1 Yahoo po warstwie czyszczenia (D8, D-039): AUDUSD: odrzucone 149, uzupełnione 0 (luki ≤ 3 h), 0 przerw w danych (0 h); EURGBP: odrzucone 69, uzupełnione 0 (luki ≤ 3 h), 0 przerw w danych (0 h); EURJPY: odrzucone 235, uzupełnione 0 (luki ≤ 3 h), 1 przerw w danych (17 h); EURUSD: odrzucone 130, uzupełnione 0 (luki ≤ 3 h), 3 przerw w danych (20 h); GBPUSD: odrzucone 105, uzupełnione 0 (luki ≤ 3 h), 1 przerw w danych (3 h); USDCAD: odrzucone 118, uzupełnione 0 (luki ≤ 3 h), 0 przerw w danych (0 h); USDCHF: odrzucone 105, uzupełnione 0 (luki ≤ 3 h), 0 przerw w danych (0 h); USDJPY: odrzucone 278, uzupełnione 0 (luki ≤ 3 h), 6 przerw w danych (29 h). Transakcja nachodząca na przerwę w danych albo na świecę uzupełnioną jest anulowana; weekendy, święta i godziny, których brakuje we wszystkich parach, nie są przerwą (B12).
 
 - Kapitał 10,000 USD, dźwignia 30:1, depozyt na pozycję: 1%; suma depozytów ≤ 100% kapitału.
+
+- Zasady portfela: bez limitu walut, hamulca i celu zmienności.
 
 ## Skala przeszukiwania
 
 - **Przetestowane warianty: 1** (1 wejścia × 1 wyjść).
 
-- Pominięte sygnały, średnio na wariant: 468 (limit otwartych pozycji w parze), 0.0 (brak danych do wyjścia); 0 wejść w rozgrzewce ATR, 0 sygnałów poza oknem 07:00–17:00 czasu polskiego (B11), anulowane transakcje, średnio na wariant: 2.0 (przerwa w dostępie do danych), 0.0 (sygnał, wejście lub wyjście na świecy uzupełnionej) — D-032.
+- Pominięte sygnały, średnio na wariant: 465 (limit otwartych pozycji w parze), 0.0 (brak danych do wyjścia); 0 wejść w rozgrzewce ATR, 0 sygnałów poza oknem 07:00–17:00 czasu polskiego (B11), anulowane transakcje, średnio na wariant: 2.0 (przerwa w dostępie do danych), 0.0 (sygnał, wejście lub wyjście na świecy uzupełnionej) — D-032.
 
 ## Top 10 wariantów (ranking po IS, min. 30 transakcji IS)
 
 | # | wyjście | parametry | IS trans. | IS śr. R | IS śr. pips | IS win % | OOS trans. | OOS śr. R | OOS śr. pips |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | poziomy TP/SL ze strategii, bez limitu czasu | — | 64 | 8.31 | 846.63 | 100.0 | 95 | 5.64 | 516.07 |
+| 1 | poziomy TP/SL ze strategii, bez limitu czasu | — | 64 | 9.16 | 792.39 | 100.0 | 96 | 6.76 | 530.64 |
 
 ## Najlepszy wariant IS: poziomy TP/SL ze strategii, bez limitu czasu (—)
 
@@ -55,244 +57,252 @@ Hipoteza zapisana PRZED liczeniem.
 
 | para | transakcje | śr. pips | suma pips | win % |
 |---|---|---|---|---|
-| AUDUSD | 47 | 511.7 | 24 052.2 | 100.0 |
-| EURGBP | 4 | 471.8 | 1 887.3 | 100.0 |
-| EURJPY | 20 | 923.8 | 18 475.3 | 100.0 |
-| EURUSD | 28 | 951.7 | 26 647.5 | 100.0 |
-| GBPUSD | 10 | 1 006.9 | 10 069.1 | 100.0 |
-| USDCAD | 13 | 770.0 | 10 010.2 | 100.0 |
-| USDCHF | 23 | 118.4 | 2 724.2 | 56.5 |
-| USDJPY | 14 | 667.5 | 9 345.3 | 100.0 |
+| AUDUSD | 47 | 522.3 | 24 545.8 | 100.0 |
+| EURGBP | 4 | 480.0 | 1 920.1 | 100.0 |
+| EURJPY | 20 | 921.3 | 18 425.1 | 100.0 |
+| EURUSD | 28 | 938.0 | 26 264.6 | 100.0 |
+| GBPUSD | 10 | 664.1 | 6 641.0 | 100.0 |
+| USDCAD | 13 | 774.1 | 10 063.2 | 100.0 |
+| USDCHF | 23 | 185.3 | 4 262.4 | 56.5 |
+| USDJPY | 15 | 635.5 | 9 531.8 | 100.0 |
 
 ### Według roku
 
 | rok | transakcje | śr. pips | suma pips | win % |
 |---|---|---|---|---|
-| 2017 | 32 | 999.7 | 31 990.0 | 100.0 |
-| 2018 | 12 | 669.3 | 8 031.4 | 100.0 |
-| 2020 | 32 | 592.6 | 18 961.7 | 100.0 |
-| 2021 | 4 | 572.2 | 2 288.8 | 100.0 |
-| 2022 | 29 | 642.9 | 18 644.1 | 100.0 |
-| 2023 | 10 | 577.1 | 5 771.3 | 100.0 |
-| 2025 | 10 | 839.3 | 8 393.3 | 100.0 |
-| 2026 | 30 | 304.3 | 9 130.4 | 66.7 |
+| 2017 | 32 | 999.5 | 31 985.2 | 100.0 |
+| 2018 | 12 | 650.7 | 7 808.2 | 100.0 |
+| 2020 | 32 | 595.0 | 19 038.7 | 100.0 |
+| 2021 | 5 | 559.5 | 2 797.6 | 100.0 |
+| 2022 | 29 | 643.3 | 18 655.5 | 100.0 |
+| 2023 | 10 | 589.2 | 5 891.9 | 100.0 |
+| 2025 | 10 | 807.6 | 8 075.5 | 100.0 |
+| 2026 | 30 | 246.7 | 7 401.4 | 66.7 |
 
 ### IS i OOS
 
 | próba | transakcje | śr. pips | suma pips | win % |
 |---|---|---|---|---|
-| IS | 64 | 846.6 | 54 184.4 | 100.0 |
-| OOS | 95 | 516.1 | 49 026.7 | 89.5 |
+| IS | 64 | 792.4 | 50 712.7 | 100.0 |
+| OOS | 96 | 530.6 | 50 941.2 | 89.6 |
 
 ### Kapitał
 
-| depozyt | kapitał końcowy | zwrot % | CAGR % | max obsunięcie % | obsunięcie z otwartymi (MAE) % | Sharpe | pominięte (depozyt) |
-|---|---|---|---|---|---|---|---|
-| 1.0% | 97 717 | 877.2 | 25.6 | -13.5 | -95.7 | 1.18 | 0 |
+| depozyt | kapitał końcowy | zwrot % | CAGR % | max obsunięcie % | obsunięcie z otwartymi (MAE) % | Sharpe | pominięte (depozyt) | pominięte (limit walut) | pominięte (hamulec) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1.0% | 102 487 | 924.9 | 26.1 | -9.6 | -96.0 | 1.25 | 0 | 0 | 0 |
 
 ### Czas trwania transakcji i pozycje otwarte (D-062)
 
-Dni = dni kalendarzowe od wejścia (open świecy) do wyjścia. Pozycja **OTWARTA** nie zamknęła się do końca danych (2026-11-11): jej „wyjście” to wycena po ostatnim close, a dni liczą się do tej daty. Zamknięte: **139**, otwarte: **20** (razem 159).
+Dni = dni kalendarzowe od wejścia (open świecy) do wyjścia. Pozycja **OTWARTA** nie zamknęła się do końca danych (2026-11-28): jej „wyjście” to wycena po ostatnim close, a dni liczą się do tej daty. Zamknięte: **140**, otwarte: **20** (razem 160).
 
 | grupa | transakcje | min | mediana | średnia | p90 | max | śr. pips netto | suma pips netto |
 |---|---|---|---|---|---|---|---|---|
-| zamknięte | 139 | 5 | 268 | 393 | 1 046 | 1 093 | 708.6 | 98 495 |
-| OTWARTE na koniec danych | 20 | 1 063 | 2 400 | 2 387 | 3 636 | 3 649 | 235.8 | 4 716 |
-| wszystkie | 159 | 5 | 309 | 644 | 1 169 | 3 649 | 649.1 | 103 211 |
+| zamknięte | 140 | 3 | 265 | 393 | 1 047 | 1 094 | 705.6 | 98 785 |
+| OTWARTE na koniec danych | 20 | 1 081 | 2 418 | 2 404 | 3 653 | 3 666 | 143.5 | 2 869 |
+| wszystkie | 160 | 3 | 306 | 644 | 1 186 | 3 666 | 635.3 | 101 654 |
 
-Pozycje otwarte mają w tabeli poniżej status OTWARTA; ich wynik jest niezrealizowany (suma 4 716 pips netto).
+Pozycje otwarte mają w tabeli poniżej status OTWARTA; ich wynik jest niezrealizowany (suma 2 869 pips netto).
 
 | para | kier. | wejście | wyjście / stan na | dni | dni handlu | status | powód | pips netto |
 |---|---|---|---|---|---|---|---|---|
-| AUDUSD | long | 2016-11-14 | 2017-09-08 | 299 | 211 | zamknięta | TP | 518.4 |
-| EURJPY | long | 2016-11-14 | 2017-09-18 | 309 | 204 | zamknięta | TP | 1 663.7 |
-| EURUSD | long | 2016-11-14 | 2017-08-29 | 289 | 200 | zamknięta | TP | 1 164.8 |
-| GBPUSD | long | 2016-11-14 | 2026-11-11 | 3 649 | 2 528 | OTWARTA | otwarta | 863.2 |
-| AUDUSD | long | 2016-11-21 | 2017-07-27 | 249 | 176 | zamknięta | TP | 733.7 |
-| EURJPY | long | 2016-11-21 | 2017-09-18 | 302 | 199 | zamknięta | TP | 1 477.7 |
-| GBPUSD | long | 2016-11-21 | 2026-11-11 | 3 642 | 2 523 | OTWARTA | otwarta | 1 117.4 |
-| EURUSD | long | 2016-11-22 | 2017-08-28 | 280 | 194 | zamknięta | TP | 1 332.3 |
-| AUDUSD | long | 2016-11-28 | 2017-07-27 | 242 | 171 | zamknięta | TP | 605.4 |
-| EURJPY | long | 2016-11-28 | 2017-09-18 | 295 | 194 | zamknięta | TP | 1 256.0 |
-| GBPUSD | long | 2016-11-28 | 2026-11-11 | 3 635 | 2 518 | OTWARTA | otwarta | 957.4 |
-| EURUSD | long | 2016-11-29 | 2017-08-28 | 273 | 189 | zamknięta | TP | 1 331.7 |
-| AUDUSD | long | 2016-12-05 | 2017-07-27 | 235 | 166 | zamknięta | TP | 597.3 |
-| GBPUSD | long | 2016-12-05 | 2026-11-11 | 3 628 | 2 513 | OTWARTA | otwarta | 770.8 |
-| EURJPY | long | 2016-12-06 | 2017-09-18 | 287 | 189 | zamknięta | TP | 949.2 |
-| EURUSD | long | 2016-12-06 | 2017-08-28 | 266 | 184 | zamknięta | TP | 1 174.9 |
-| AUDUSD | long | 2016-12-12 | 2017-07-27 | 228 | 161 | zamknięta | TP | 577.3 |
-| GBPUSD | long | 2016-12-12 | 2026-11-11 | 3 621 | 2 508 | OTWARTA | otwarta | 847.4 |
-| EURJPY | long | 2016-12-13 | 2017-09-13 | 275 | 182 | zamknięta | TP | 956.0 |
-| EURUSD | long | 2016-12-13 | 2017-08-28 | 259 | 179 | zamknięta | TP | 1 272.0 |
-| AUDUSD | long | 2016-12-19 | 2017-07-27 | 221 | 156 | zamknięta | TP | 724.6 |
-| GBPUSD | long | 2016-12-19 | 2026-11-11 | 3 614 | 2 503 | OTWARTA | otwarta | 951.2 |
-| EURJPY | long | 2016-12-20 | 2017-09-13 | 268 | 177 | zamknięta | TP | 1 005.8 |
-| EURUSD | long | 2016-12-20 | 2017-08-28 | 252 | 174 | zamknięta | TP | 1 490.0 |
-| AUDUSD | long | 2016-12-26 | 2017-07-27 | 214 | 151 | zamknięta | TP | 828.4 |
-| GBPUSD | long | 2016-12-26 | 2026-11-11 | 3 607 | 2 498 | OTWARTA | otwarta | 1 150.7 |
-| EURJPY | long | 2016-12-27 | 2017-09-13 | 261 | 172 | zamknięta | TP | 920.1 |
-| EURUSD | long | 2016-12-27 | 2017-08-03 | 220 | 152 | zamknięta | TP | 1 417.8 |
-| AUDUSD | long | 2017-01-02 | 2017-07-27 | 207 | 146 | zamknięta | TP | 784.3 |
-| GBPUSD | long | 2017-01-02 | 2026-11-11 | 3 600 | 2 493 | OTWARTA | otwarta | 1 091.2 |
-| EURJPY | long | 2017-01-03 | 2017-08-30 | 240 | 158 | zamknięta | TP | 875.0 |
-| EURUSD | long | 2017-01-04 | 2017-08-02 | 211 | 146 | zamknięta | TP | 1 433.6 |
-| AUDUSD | long | 2017-01-09 | 2017-07-20 | 193 | 136 | zamknięta | TP | 670.2 |
-| GBPUSD | long | 2017-01-10 | 2026-11-11 | 3 592 | 2 488 | OTWARTA | otwarta | 1 268.9 |
-| EURJPY | long | 2017-01-11 | 2017-08-30 | 232 | 153 | zamknięta | TP | 921.3 |
-| EURUSD | long | 2017-01-11 | 2017-08-01 | 203 | 140 | zamknięta | TP | 1 276.9 |
-| AUDUSD | long | 2017-01-16 | 2017-07-20 | 186 | 131 | zamknięta | TP | 471.3 |
-| EURJPY | long | 2017-01-18 | 2017-08-02 | 197 | 129 | zamknięta | TP | 1 055.9 |
-| EURUSD | long | 2017-01-18 | 2017-07-31 | 195 | 134 | zamknięta | TP | 1 112.4 |
-| GBPUSD | long | 2017-01-18 | 2026-11-11 | 3 584 | 2 483 | OTWARTA | otwarta | 1 050.8 |
-| USDCAD | long | 2017-09-10 | 2017-10-27 | 47 | 35 | zamknięta | TP | 714.8 |
-| USDCAD | long | 2017-09-17 | 2017-10-27 | 40 | 30 | zamknięta | TP | 677.3 |
-| USDCAD | long | 2018-01-30 | 2018-03-16 | 45 | 33 | zamknięta | TP | 679.6 |
-| USDCHF | long | 2018-02-05 | 2018-04-24 | 79 | 57 | zamknięta | TP | 466.6 |
-| USDJPY | long | 2018-02-15 | 2018-10-01 | 229 | 150 | zamknięta | TP | 719.2 |
-| USDCHF | long | 2018-02-16 | 2018-04-24 | 68 | 48 | zamknięta | TP | 561.3 |
-| USDJPY | long | 2018-02-22 | 2018-10-01 | 222 | 145 | zamknięta | TP | 606.6 |
-| USDJPY | long | 2018-03-02 | 2018-09-28 | 211 | 139 | zamknięta | TP | 744.4 |
-| USDJPY | long | 2018-03-09 | 2018-09-28 | 204 | 134 | zamknięta | TP | 714.0 |
-| USDJPY | long | 2018-03-19 | 2018-09-28 | 194 | 129 | zamknięta | TP | 749.8 |
-| USDJPY | long | 2018-03-25 | 2018-09-28 | 187 | 124 | zamknięta | TP | 855.0 |
-| USDJPY | long | 2018-04-01 | 2018-09-27 | 179 | 118 | zamknięta | TP | 698.3 |
-| USDJPY | long | 2018-04-08 | 2018-09-27 | 172 | 113 | zamknięta | TP | 627.0 |
-| USDJPY | long | 2018-04-17 | 2018-07-19 | 93 | 61 | zamknięta | TP | 609.6 |
-| AUDUSD | long | 2018-09-10 | 2020-12-11 | 822 | 560 | zamknięta | TP | 415.5 |
-| AUDUSD | long | 2018-09-17 | 2020-12-11 | 815 | 555 | zamknięta | TP | 380.0 |
-| AUDUSD | long | 2018-10-04 | 2020-12-12 | 799 | 543 | zamknięta | TP | 446.8 |
-| AUDUSD | long | 2018-10-11 | 2020-12-12 | 792 | 538 | zamknięta | TP | 402.6 |
-| AUDUSD | long | 2018-10-18 | 2020-12-12 | 785 | 533 | zamknięta | TP | 430.3 |
-| AUDUSD | long | 2018-10-25 | 2020-12-11 | 777 | 527 | zamknięta | TP | 445.4 |
-| AUDUSD | long | 2018-11-02 | 2020-12-11 | 770 | 522 | zamknięta | TP | 319.9 |
-| AUDUSD | long | 2018-12-21 | 2020-12-12 | 722 | 489 | zamknięta | TP | 408.8 |
-| AUDUSD | long | 2018-12-31 | 2020-12-12 | 712 | 484 | zamknięta | TP | 482.4 |
-| AUDUSD | long | 2019-01-09 | 2020-12-11 | 702 | 478 | zamknięta | TP | 362.1 |
-| EURJPY | long | 2019-08-04 | 2020-08-06 | 368 | 247 | zamknięta | TP | 711.3 |
-| EURJPY | long | 2019-08-11 | 2020-08-06 | 361 | 242 | zamknięta | TP | 740.4 |
-| EURJPY | long | 2019-08-19 | 2020-08-12 | 359 | 240 | zamknięta | TP | 744.9 |
-| EURJPY | long | 2019-08-27 | 2020-08-12 | 351 | 235 | zamknięta | TP | 828.7 |
-| EURJPY | long | 2019-09-04 | 2020-08-12 | 343 | 230 | zamknięta | TP | 821.7 |
-| EURJPY | long | 2019-09-11 | 2020-08-12 | 336 | 225 | zamknięta | TP | 663.9 |
-| EURJPY | long | 2019-09-22 | 2020-08-12 | 325 | 218 | zamknięta | TP | 704.3 |
-| EURJPY | long | 2019-09-29 | 2020-08-12 | 318 | 213 | zamknięta | TP | 759.0 |
-| EURJPY | long | 2019-10-06 | 2020-08-12 | 311 | 208 | zamknięta | TP | 844.0 |
-| EURJPY | long | 2019-11-18 | 2020-08-12 | 269 | 180 | zamknięta | TP | 576.6 |
-| EURGBP | long | 2019-12-16 | 2020-03-12 | 87 | 58 | zamknięta | TP | 464.7 |
-| EURUSD | long | 2020-02-14 | 2020-03-10 | 25 | 16 | zamknięta | TP | 609.6 |
-| EURGBP | long | 2020-02-17 | 2020-03-12 | 24 | 17 | zamknięta | TP | 484.0 |
-| EURUSD | long | 2020-02-24 | 2020-03-10 | 15 | 11 | zamknięta | TP | 618.4 |
-| USDCHF | long | 2020-03-10 | 2020-03-20 | 10 | 8 | zamknięta | TP | 544.1 |
-| USDJPY | long | 2020-03-10 | 2020-03-21 | 11 | 8 | zamknięta | TP | 732.6 |
-| EURUSD | long | 2020-03-23 | 2020-07-21 | 121 | 81 | zamknięta | TP | 780.4 |
-| EURUSD | long | 2020-04-05 | 2020-07-21 | 107 | 72 | zamknięta | TP | 661.5 |
-| EURUSD | long | 2020-04-19 | 2020-07-21 | 93 | 62 | zamknięta | TP | 606.8 |
-| EURUSD | long | 2020-04-26 | 2020-07-21 | 86 | 57 | zamknięta | TP | 649.2 |
-| EURUSD | long | 2020-05-06 | 2020-07-21 | 76 | 50 | zamknięta | TP | 671.8 |
-| EURUSD | long | 2020-05-13 | 2020-07-21 | 69 | 45 | zamknięta | TP | 650.0 |
-| USDCHF | long | 2020-07-23 | 2022-05-04 | 650 | 456 | zamknięta | TP | 544.7 |
-| USDCHF | long | 2020-07-30 | 2022-05-04 | 643 | 451 | zamknięta | TP | 710.4 |
-| USDCHF | long | 2020-08-09 | 2022-05-04 | 633 | 446 | zamknięta | TP | 666.4 |
-| USDCHF | long | 2020-08-17 | 2022-05-03 | 624 | 440 | zamknięta | TP | 723.6 |
-| USDCHF | long | 2020-08-24 | 2022-05-03 | 617 | 435 | zamknięta | TP | 665.9 |
-| USDCHF | long | 2020-08-31 | 2022-05-02 | 609 | 429 | zamknięta | TP | 742.0 |
-| USDCHF | long | 2020-09-07 | 2022-05-02 | 602 | 424 | zamknięta | TP | 613.6 |
-| USDCHF | long | 2020-09-15 | 2022-05-02 | 594 | 419 | zamknięta | TP | 687.6 |
-| USDCHF | long | 2020-09-22 | 2022-05-02 | 587 | 414 | zamknięta | TP | 575.7 |
-| USDCHF | long | 2020-09-29 | 2022-05-02 | 580 | 409 | zamknięta | TP | 575.2 |
-| USDJPY | long | 2020-11-09 | 2021-03-16 | 127 | 86 | zamknięta | TP | 608.9 |
-| USDJPY | long | 2020-12-17 | 2021-03-10 | 83 | 57 | zamknięta | TP | 561.1 |
-| USDJPY | long | 2020-12-24 | 2021-03-10 | 76 | 52 | zamknięta | TP | 548.8 |
-| USDJPY | long | 2021-01-04 | 2021-03-10 | 65 | 47 | zamknięta | TP | 570.1 |
-| USDCAD | long | 2021-02-26 | 2022-07-14 | 504 | 352 | zamknięta | TP | 600.9 |
-| USDCAD | long | 2021-03-15 | 2022-07-14 | 487 | 341 | zamknięta | TP | 744.2 |
-| USDCAD | long | 2021-03-22 | 2022-07-14 | 480 | 336 | zamknięta | TP | 688.4 |
-| USDCAD | long | 2021-04-04 | 2022-07-14 | 466 | 326 | zamknięta | TP | 637.7 |
-| USDCAD | long | 2021-04-12 | 2022-07-14 | 458 | 320 | zamknięta | TP | 639.7 |
-| USDCAD | long | 2021-04-19 | 2022-07-14 | 451 | 315 | zamknięta | TP | 676.5 |
-| USDCAD | long | 2021-04-26 | 2022-07-14 | 444 | 310 | zamknięta | TP | 802.3 |
-| USDCAD | long | 2021-05-03 | 2022-07-14 | 437 | 305 | zamknięta | TP | 919.8 |
-| USDCAD | long | 2021-05-10 | 2022-07-14 | 430 | 300 | zamknięta | TP | 1 102.3 |
-| USDCAD | long | 2021-05-17 | 2022-07-14 | 423 | 295 | zamknięta | TP | 1 126.7 |
-| EURGBP | long | 2022-03-07 | 2022-09-16 | 194 | 139 | zamknięta | TP | 500.4 |
-| EURUSD | long | 2022-04-14 | 2025-04-11 | 1 093 | 761 | zamknięta | TP | 648.4 |
-| EURGBP | long | 2022-04-17 | 2022-09-16 | 152 | 109 | zamknięta | TP | 438.2 |
-| EURUSD | long | 2022-04-21 | 2025-04-11 | 1 086 | 756 | zamknięta | TP | 631.3 |
-| EURUSD | long | 2022-05-01 | 2025-04-11 | 1 076 | 751 | zamknięta | TP | 927.5 |
-| EURUSD | long | 2022-05-08 | 2025-04-11 | 1 069 | 746 | zamknięta | TP | 927.0 |
-| EURUSD | long | 2022-05-15 | 2025-04-11 | 1 062 | 741 | zamknięta | TP | 1 053.9 |
-| EURUSD | long | 2022-05-22 | 2025-04-11 | 1 055 | 736 | zamknięta | TP | 880.1 |
-| EURUSD | long | 2022-05-29 | 2025-04-11 | 1 048 | 731 | zamknięta | TP | 715.2 |
-| EURUSD | long | 2022-06-05 | 2025-04-11 | 1 041 | 726 | zamknięta | TP | 717.5 |
-| EURUSD | long | 2022-06-12 | 2025-04-11 | 1 034 | 721 | zamknięta | TP | 949.4 |
-| EURUSD | long | 2022-06-19 | 2025-04-11 | 1 027 | 716 | zamknięta | TP | 943.0 |
-| AUDUSD | long | 2022-07-07 | 2022-10-10 | 95 | 67 | zamknięta | TP | 294.7 |
-| AUDUSD | long | 2022-07-14 | 2022-10-10 | 88 | 62 | zamknięta | TP | 387.7 |
-| AUDUSD | long | 2022-09-07 | 2022-10-10 | 33 | 23 | zamknięta | TP | 392.0 |
-| AUDUSD | long | 2022-09-14 | 2022-10-10 | 26 | 18 | zamknięta | TP | 392.1 |
-| AUDUSD | long | 2022-09-21 | 2022-10-10 | 19 | 13 | zamknięta | TP | 533.1 |
-| AUDUSD | long | 2022-09-28 | 2022-10-10 | 12 | 8 | zamknięta | TP | 636.1 |
-| AUDUSD | long | 2022-10-05 | 2022-10-10 | 5 | 3 | zamknięta | TP | 626.3 |
-| AUDUSD | long | 2022-10-12 | 2023-01-27 | 106 | 76 | zamknięta | TP | 859.2 |
-| AUDUSD | long | 2022-10-19 | 2023-01-27 | 99 | 71 | zamknięta | TP | 869.8 |
-| AUDUSD | long | 2022-10-26 | 2023-01-27 | 92 | 66 | zamknięta | TP | 637.2 |
-| AUDUSD | long | 2022-11-03 | 2023-01-27 | 85 | 61 | zamknięta | TP | 789.5 |
-| AUDUSD | long | 2022-11-10 | 2023-01-27 | 78 | 56 | zamknięta | TP | 690.9 |
-| AUDUSD | long | 2022-11-18 | 2023-01-27 | 70 | 50 | zamknięta | TP | 434.0 |
-| AUDUSD | long | 2022-11-25 | 2023-01-27 | 63 | 45 | zamknięta | TP | 356.6 |
-| AUDUSD | long | 2022-12-07 | 2023-01-27 | 51 | 37 | zamknięta | TP | 422.9 |
-| AUDUSD | long | 2022-12-14 | 2023-01-27 | 44 | 32 | zamknięta | TP | 279.0 |
-| AUDUSD | long | 2022-12-21 | 2023-01-27 | 37 | 27 | zamknięta | TP | 432.2 |
-| AUDUSD | long | 2023-02-28 | 2026-02-12 | 1 080 | 737 | zamknięta | TP | 382.5 |
-| AUDUSD | long | 2023-03-07 | 2026-02-12 | 1 073 | 732 | zamknięta | TP | 393.6 |
-| AUDUSD | long | 2023-03-14 | 2026-02-12 | 1 066 | 727 | zamknięta | TP | 467.8 |
-| AUDUSD | long | 2023-03-21 | 2026-02-12 | 1 059 | 722 | zamknięta | TP | 413.1 |
-| AUDUSD | long | 2023-03-27 | 2026-02-13 | 1 053 | 718 | zamknięta | TP | 475.6 |
-| AUDUSD | long | 2023-04-03 | 2026-02-13 | 1 046 | 713 | zamknięta | TP | 351.1 |
-| AUDUSD | long | 2023-04-10 | 2026-02-13 | 1 039 | 708 | zamknięta | TP | 495.5 |
-| AUDUSD | long | 2023-04-17 | 2026-03-11 | 1 058 | 720 | zamknięta | TP | 445.7 |
-| AUDUSD | long | 2023-04-25 | 2026-03-11 | 1 050 | 715 | zamknięta | TP | 512.2 |
-| AUDUSD | long | 2023-05-02 | 2026-03-11 | 1 043 | 710 | zamknięta | TP | 477.1 |
-| USDCHF | long | 2023-07-12 | 2026-11-11 | 1 217 | 835 | OTWARTA | otwarta | -472.8 |
-| USDCHF | long | 2023-07-19 | 2026-11-11 | 1 210 | 830 | OTWARTA | otwarta | -386.2 |
-| USDCHF | long | 2023-07-27 | 2026-11-11 | 1 202 | 825 | OTWARTA | otwarta | -495.2 |
-| USDCHF | long | 2023-08-06 | 2026-11-11 | 1 192 | 820 | OTWARTA | otwarta | -548.2 |
-| USDCHF | long | 2023-08-13 | 2026-11-11 | 1 185 | 815 | OTWARTA | otwarta | -572.9 |
-| USDCHF | long | 2023-08-20 | 2026-11-11 | 1 178 | 810 | OTWARTA | otwarta | -629.4 |
-| USDCHF | long | 2023-08-31 | 2026-11-11 | 1 167 | 801 | OTWARTA | otwarta | -638.7 |
-| USDCHF | long | 2023-11-30 | 2026-11-11 | 1 077 | 738 | OTWARTA | otwarta | -539.9 |
-| USDCHF | long | 2023-12-07 | 2026-11-11 | 1 070 | 733 | OTWARTA | otwarta | -553.1 |
-| USDCHF | long | 2023-12-14 | 2026-11-11 | 1 063 | 728 | OTWARTA | otwarta | -516.4 |
+| AUDUSD | long | 2016-11-14 | 2017-09-08 | 299 | 211 | zamknięta | TP | 515.7 |
+| EURJPY | long | 2016-11-14 | 2017-09-18 | 309 | 204 | zamknięta | TP | 1 661.6 |
+| EURUSD | long | 2016-11-14 | 2017-08-29 | 289 | 200 | zamknięta | TP | 1 161.2 |
+| GBPUSD | long | 2016-11-14 | 2026-11-28 | 3 666 | 2 541 | OTWARTA | otwarta | 520.4 |
+| AUDUSD | long | 2016-11-21 | 2017-07-27 | 249 | 176 | zamknięta | TP | 730.9 |
+| EURJPY | long | 2016-11-21 | 2017-09-18 | 302 | 199 | zamknięta | TP | 1 475.8 |
+| GBPUSD | long | 2016-11-21 | 2026-11-28 | 3 659 | 2 536 | OTWARTA | otwarta | 774.6 |
+| EURUSD | long | 2016-11-22 | 2017-08-28 | 280 | 194 | zamknięta | TP | 1 328.7 |
+| AUDUSD | long | 2016-11-28 | 2017-07-27 | 242 | 171 | zamknięta | TP | 602.9 |
+| EURJPY | long | 2016-11-28 | 2017-09-18 | 295 | 194 | zamknięta | TP | 1 254.2 |
+| GBPUSD | long | 2016-11-28 | 2026-11-28 | 3 652 | 2 531 | OTWARTA | otwarta | 614.6 |
+| EURUSD | long | 2016-11-29 | 2017-08-25 | 270 | 188 | zamknięta | TP | 1 328.4 |
+| AUDUSD | long | 2016-12-05 | 2017-07-27 | 235 | 166 | zamknięta | TP | 594.8 |
+| GBPUSD | long | 2016-12-05 | 2026-11-28 | 3 645 | 2 526 | OTWARTA | otwarta | 428.0 |
+| EURJPY | long | 2016-12-06 | 2017-09-18 | 287 | 189 | zamknięta | TP | 948.2 |
+| EURUSD | long | 2016-12-06 | 2017-08-25 | 263 | 183 | zamknięta | TP | 1 171.6 |
+| AUDUSD | long | 2016-12-12 | 2017-07-27 | 228 | 161 | zamknięta | TP | 575.0 |
+| GBPUSD | long | 2016-12-12 | 2026-11-28 | 3 638 | 2 521 | OTWARTA | otwarta | 504.6 |
+| EURJPY | long | 2016-12-13 | 2017-09-12 | 274 | 181 | zamknięta | TP | 954.6 |
+| EURUSD | long | 2016-12-13 | 2017-08-25 | 256 | 178 | zamknięta | TP | 1 268.3 |
+| AUDUSD | long | 2016-12-19 | 2017-07-27 | 221 | 156 | zamknięta | TP | 722.2 |
+| GBPUSD | long | 2016-12-19 | 2026-11-28 | 3 631 | 2 516 | OTWARTA | otwarta | 608.4 |
+| EURJPY | long | 2016-12-20 | 2017-09-12 | 267 | 176 | zamknięta | TP | 1 004.0 |
+| EURUSD | long | 2016-12-20 | 2017-08-03 | 227 | 157 | zamknięta | TP | 1 485.9 |
+| AUDUSD | long | 2016-12-26 | 2017-07-27 | 214 | 151 | zamknięta | TP | 825.7 |
+| GBPUSD | long | 2016-12-26 | 2026-11-28 | 3 624 | 2 511 | OTWARTA | otwarta | 807.9 |
+| EURJPY | long | 2016-12-27 | 2017-09-12 | 260 | 171 | zamknięta | TP | 918.4 |
+| EURUSD | long | 2016-12-27 | 2017-08-03 | 220 | 152 | zamknięta | TP | 1 413.6 |
+| AUDUSD | long | 2017-01-02 | 2017-07-26 | 206 | 145 | zamknięta | TP | 781.7 |
+| GBPUSD | long | 2017-01-02 | 2026-11-28 | 3 617 | 2 506 | OTWARTA | otwarta | 748.4 |
+| EURJPY | long | 2017-01-03 | 2017-08-30 | 240 | 158 | zamknięta | TP | 873.1 |
+| EURUSD | long | 2017-01-04 | 2017-08-02 | 211 | 146 | zamknięta | TP | 1 429.2 |
+| AUDUSD | long | 2017-01-09 | 2017-07-20 | 193 | 136 | zamknięta | TP | 667.7 |
+| GBPUSD | long | 2017-01-10 | 2026-11-28 | 3 609 | 2 501 | OTWARTA | otwarta | 926.1 |
+| EURJPY | long | 2017-01-11 | 2017-08-30 | 232 | 153 | zamknięta | TP | 919.2 |
+| EURUSD | long | 2017-01-11 | 2017-08-01 | 203 | 140 | zamknięta | TP | 1 272.7 |
+| AUDUSD | long | 2017-01-16 | 2017-07-20 | 186 | 131 | zamknięta | TP | 469.2 |
+| EURJPY | long | 2017-01-18 | 2017-08-02 | 197 | 129 | zamknięta | TP | 1 053.4 |
+| EURUSD | long | 2017-01-18 | 2017-07-31 | 195 | 134 | zamknięta | TP | 1 108.5 |
+| GBPUSD | long | 2017-01-18 | 2026-11-28 | 3 601 | 2 496 | OTWARTA | otwarta | 708.0 |
+| USDCAD | long | 2017-09-07 | 2017-10-27 | 50 | 36 | zamknięta | TP | 757.5 |
+| USDCAD | long | 2017-09-14 | 2017-10-27 | 43 | 31 | zamknięta | TP | 711.4 |
+| USDCAD | long | 2018-01-29 | 2018-03-16 | 46 | 34 | zamknięta | TP | 701.4 |
+| USDCHF | long | 2018-02-02 | 2018-04-23 | 81 | 57 | zamknięta | TP | 517.9 |
+| USDJPY | long | 2018-02-14 | 2018-10-01 | 230 | 151 | zamknięta | TP | 602.7 |
+| USDCHF | long | 2018-02-15 | 2018-04-24 | 69 | 49 | zamknięta | TP | 500.4 |
+| USDJPY | long | 2018-02-21 | 2018-09-28 | 220 | 145 | zamknięta | TP | 632.4 |
+| USDJPY | long | 2018-03-01 | 2018-09-28 | 212 | 140 | zamknięta | TP | 697.7 |
+| USDJPY | long | 2018-03-08 | 2018-09-28 | 205 | 135 | zamknięta | TP | 737.5 |
+| USDJPY | long | 2018-03-16 | 2018-09-28 | 197 | 130 | zamknięta | TP | 714.1 |
+| USDJPY | long | 2018-03-23 | 2018-09-28 | 190 | 125 | zamknięta | TP | 841.4 |
+| USDJPY | long | 2018-03-29 | 2018-09-27 | 182 | 119 | zamknięta | TP | 683.0 |
+| USDJPY | long | 2018-04-05 | 2018-09-27 | 175 | 114 | zamknięta | TP | 614.2 |
+| USDJPY | long | 2018-04-15 | 2018-09-27 | 165 | 109 | zamknięta | TP | 565.4 |
+| AUDUSD | long | 2018-09-09 | 2020-12-11 | 823 | 561 | zamknięta | TP | 409.7 |
+| AUDUSD | long | 2018-09-16 | 2020-12-11 | 816 | 556 | zamknięta | TP | 381.5 |
+| AUDUSD | long | 2018-10-03 | 2020-12-12 | 800 | 544 | zamknięta | TP | 430.0 |
+| AUDUSD | long | 2018-10-10 | 2020-12-12 | 793 | 539 | zamknięta | TP | 461.0 |
+| AUDUSD | long | 2018-10-17 | 2020-12-11 | 785 | 533 | zamknięta | TP | 414.1 |
+| AUDUSD | long | 2018-10-24 | 2020-12-11 | 778 | 528 | zamknięta | TP | 460.8 |
+| AUDUSD | long | 2018-11-01 | 2020-12-11 | 771 | 523 | zamknięta | TP | 440.4 |
+| AUDUSD | long | 2018-12-20 | 2020-12-12 | 723 | 490 | zamknięta | TP | 412.4 |
+| AUDUSD | long | 2018-12-28 | 2020-12-11 | 714 | 484 | zamknięta | TP | 490.6 |
+| AUDUSD | long | 2019-01-08 | 2020-12-11 | 703 | 479 | zamknięta | TP | 377.8 |
+| EURJPY | long | 2019-08-01 | 2020-08-05 | 370 | 247 | zamknięta | TP | 644.7 |
+| EURJPY | long | 2019-08-08 | 2020-08-06 | 364 | 243 | zamknięta | TP | 705.4 |
+| EURJPY | long | 2019-08-18 | 2020-08-06 | 354 | 238 | zamknięta | TP | 749.5 |
+| EURJPY | long | 2019-08-26 | 2020-08-06 | 346 | 233 | zamknięta | TP | 791.2 |
+| EURJPY | long | 2019-09-02 | 2020-08-06 | 339 | 228 | zamknięta | TP | 910.6 |
+| EURJPY | long | 2019-09-10 | 2020-08-12 | 337 | 226 | zamknięta | TP | 671.4 |
+| EURJPY | long | 2019-09-19 | 2020-08-12 | 328 | 219 | zamknięta | TP | 627.0 |
+| EURJPY | long | 2019-09-26 | 2020-08-12 | 321 | 214 | zamknięta | TP | 796.5 |
+| EURJPY | long | 2019-10-03 | 2020-08-12 | 314 | 209 | zamknięta | TP | 845.0 |
+| EURJPY | long | 2019-10-14 | 2020-08-12 | 303 | 204 | zamknięta | TP | 621.4 |
+| EURGBP | long | 2019-12-13 | 2020-03-12 | 90 | 59 | zamknięta | TP | 496.2 |
+| EURUSD | long | 2020-02-13 | 2020-03-10 | 26 | 17 | zamknięta | TP | 578.5 |
+| EURGBP | long | 2020-02-14 | 2020-03-12 | 27 | 18 | zamknięta | TP | 478.6 |
+| EURUSD | long | 2020-02-21 | 2020-03-10 | 18 | 12 | zamknięta | TP | 668.7 |
+| USDCHF | long | 2020-03-09 | 2020-03-20 | 11 | 9 | zamknięta | TP | 556.1 |
+| USDJPY | long | 2020-03-09 | 2020-03-20 | 11 | 8 | zamknięta | TP | 645.8 |
+| EURUSD | long | 2020-03-23 | 2020-07-21 | 121 | 81 | zamknięta | TP | 780.3 |
+| EURUSD | long | 2020-04-02 | 2020-07-21 | 110 | 73 | zamknięta | TP | 626.0 |
+| EURUSD | long | 2020-04-16 | 2020-07-21 | 96 | 63 | zamknięta | TP | 613.0 |
+| EURUSD | long | 2020-04-23 | 2020-07-21 | 89 | 58 | zamknięta | TP | 696.6 |
+| EURUSD | long | 2020-05-05 | 2020-07-21 | 77 | 51 | zamknięta | TP | 632.4 |
+| EURUSD | long | 2020-05-12 | 2020-07-21 | 70 | 46 | zamknięta | TP | 625.7 |
+| USDCHF | long | 2020-07-22 | 2022-05-04 | 651 | 457 | zamknięta | TP | 500.2 |
+| USDCHF | long | 2020-07-29 | 2022-05-04 | 644 | 452 | zamknięta | TP | 672.4 |
+| USDCHF | long | 2020-08-06 | 2022-05-04 | 636 | 447 | zamknięta | TP | 694.4 |
+| USDCHF | long | 2020-08-16 | 2022-05-03 | 625 | 441 | zamknięta | TP | 700.4 |
+| USDCHF | long | 2020-08-23 | 2022-05-03 | 618 | 436 | zamknięta | TP | 665.3 |
+| USDCHF | long | 2020-08-30 | 2022-05-02 | 610 | 430 | zamknięta | TP | 744.8 |
+| USDCHF | long | 2020-09-06 | 2022-05-02 | 603 | 425 | zamknięta | TP | 643.0 |
+| USDCHF | long | 2020-09-14 | 2022-05-02 | 595 | 420 | zamknięta | TP | 689.5 |
+| USDCHF | long | 2020-09-21 | 2022-05-02 | 588 | 415 | zamknięta | TP | 617.6 |
+| USDCHF | long | 2020-09-28 | 2022-05-02 | 581 | 410 | zamknięta | TP | 532.1 |
+| USDJPY | long | 2020-11-06 | 2021-03-16 | 130 | 87 | zamknięta | TP | 573.5 |
+| USDJPY | long | 2020-11-20 | 2021-03-16 | 116 | 78 | zamknięta | TP | 546.3 |
+| USDJPY | long | 2020-12-17 | 2021-03-10 | 83 | 57 | zamknięta | TP | 560.5 |
+| USDJPY | long | 2020-12-24 | 2021-03-10 | 76 | 52 | zamknięta | TP | 548.0 |
+| USDJPY | long | 2021-01-04 | 2021-03-10 | 65 | 47 | zamknięta | TP | 569.3 |
+| USDCAD | long | 2021-02-25 | 2022-07-14 | 505 | 353 | zamknięta | TP | 700.0 |
+| USDCAD | long | 2021-03-12 | 2022-07-14 | 490 | 342 | zamknięta | TP | 678.4 |
+| USDCAD | long | 2021-03-19 | 2022-07-14 | 483 | 337 | zamknięta | TP | 717.3 |
+| USDCAD | long | 2021-04-01 | 2022-07-14 | 469 | 327 | zamknięta | TP | 661.0 |
+| USDCAD | long | 2021-04-11 | 2022-07-14 | 459 | 321 | zamknięta | TP | 670.9 |
+| USDCAD | long | 2021-04-18 | 2022-07-14 | 452 | 316 | zamknięta | TP | 684.5 |
+| USDCAD | long | 2021-04-25 | 2022-07-14 | 445 | 311 | zamknięta | TP | 710.6 |
+| USDCAD | long | 2021-05-02 | 2022-07-14 | 438 | 306 | zamknięta | TP | 916.4 |
+| USDCAD | long | 2021-05-09 | 2022-07-14 | 431 | 301 | zamknięta | TP | 1 077.5 |
+| USDCAD | long | 2021-05-16 | 2022-07-14 | 424 | 296 | zamknięta | TP | 1 076.4 |
+| EURGBP | long | 2022-03-07 | 2022-09-16 | 194 | 139 | zamknięta | TP | 500.0 |
+| EURUSD | long | 2022-04-13 | 2025-04-11 | 1 094 | 762 | zamknięta | TP | 572.7 |
+| EURGBP | long | 2022-04-14 | 2022-09-16 | 155 | 110 | zamknięta | TP | 445.3 |
+| EURUSD | long | 2022-04-20 | 2025-04-11 | 1 087 | 757 | zamknięta | TP | 616.5 |
+| EURUSD | long | 2022-04-27 | 2025-04-11 | 1 080 | 752 | zamknięta | TP | 908.2 |
+| EURUSD | long | 2022-05-05 | 2025-04-11 | 1 072 | 747 | zamknięta | TP | 919.3 |
+| EURUSD | long | 2022-05-12 | 2025-04-11 | 1 065 | 742 | zamknięta | TP | 1 074.8 |
+| EURUSD | long | 2022-05-19 | 2025-04-11 | 1 058 | 737 | zamknięta | TP | 870.8 |
+| EURUSD | long | 2022-05-26 | 2025-04-11 | 1 051 | 732 | zamknięta | TP | 713.5 |
+| EURUSD | long | 2022-06-02 | 2025-04-11 | 1 044 | 727 | zamknięta | TP | 692.3 |
+| EURUSD | long | 2022-06-09 | 2025-04-11 | 1 037 | 722 | zamknięta | TP | 820.1 |
+| EURUSD | long | 2022-06-16 | 2025-04-11 | 1 030 | 717 | zamknięta | TP | 887.4 |
+| AUDUSD | long | 2022-07-06 | 2022-10-07 | 93 | 67 | zamknięta | TP | 357.5 |
+| AUDUSD | long | 2022-07-13 | 2022-10-07 | 86 | 62 | zamknięta | TP | 410.2 |
+| AUDUSD | long | 2022-09-06 | 2022-10-07 | 31 | 23 | zamknięta | TP | 413.1 |
+| AUDUSD | long | 2022-09-13 | 2022-10-07 | 24 | 18 | zamknięta | TP | 400.6 |
+| AUDUSD | long | 2022-09-20 | 2022-10-07 | 17 | 13 | zamknięta | TP | 448.8 |
+| AUDUSD | long | 2022-09-27 | 2022-10-07 | 10 | 8 | zamknięta | TP | 702.8 |
+| AUDUSD | long | 2022-10-04 | 2022-10-07 | 3 | 3 | zamknięta | TP | 624.6 |
+| AUDUSD | long | 2022-10-11 | 2023-01-27 | 107 | 77 | zamknięta | TP | 871.1 |
+| AUDUSD | long | 2022-10-18 | 2023-01-27 | 100 | 72 | zamknięta | TP | 818.1 |
+| AUDUSD | long | 2022-10-25 | 2023-01-27 | 93 | 67 | zamknięta | TP | 745.9 |
+| AUDUSD | long | 2022-11-02 | 2023-01-27 | 86 | 62 | zamknięta | TP | 732.3 |
+| AUDUSD | long | 2022-11-09 | 2023-01-27 | 79 | 57 | zamknięta | TP | 616.9 |
+| AUDUSD | long | 2022-11-16 | 2023-01-27 | 72 | 52 | zamknięta | TP | 355.0 |
+| AUDUSD | long | 2022-11-23 | 2023-01-27 | 65 | 47 | zamknięta | TP | 473.6 |
+| AUDUSD | long | 2022-11-30 | 2023-01-27 | 58 | 42 | zamknięta | TP | 438.7 |
+| AUDUSD | long | 2022-12-07 | 2023-01-27 | 51 | 37 | zamknięta | TP | 423.9 |
+| AUDUSD | long | 2022-12-16 | 2023-01-27 | 42 | 30 | zamknięta | TP | 416.3 |
+| AUDUSD | long | 2023-02-27 | 2026-02-12 | 1 081 | 738 | zamknięta | TP | 391.3 |
+| AUDUSD | long | 2023-03-06 | 2026-02-12 | 1 074 | 733 | zamknięta | TP | 373.6 |
+| AUDUSD | long | 2023-03-13 | 2026-02-12 | 1 067 | 728 | zamknięta | TP | 494.4 |
+| AUDUSD | long | 2023-03-20 | 2026-02-12 | 1 060 | 723 | zamknięta | TP | 418.4 |
+| AUDUSD | long | 2023-03-26 | 2026-02-13 | 1 054 | 719 | zamknięta | TP | 482.0 |
+| AUDUSD | long | 2023-04-02 | 2026-02-13 | 1 047 | 714 | zamknięta | TP | 482.4 |
+| AUDUSD | long | 2023-04-09 | 2026-02-13 | 1 040 | 709 | zamknięta | TP | 472.0 |
+| AUDUSD | long | 2023-04-16 | 2026-03-11 | 1 059 | 721 | zamknięta | TP | 442.6 |
+| AUDUSD | long | 2023-04-24 | 2026-03-11 | 1 051 | 716 | zamknięta | TP | 446.5 |
+| AUDUSD | long | 2023-05-01 | 2026-03-12 | 1 045 | 712 | zamknięta | TP | 528.9 |
+| USDCHF | long | 2023-07-11 | 2026-11-28 | 1 235 | 848 | OTWARTA | otwarta | -432.5 |
+| USDCHF | long | 2023-07-18 | 2026-11-28 | 1 228 | 843 | OTWARTA | otwarta | -221.4 |
+| USDCHF | long | 2023-07-26 | 2026-11-28 | 1 220 | 838 | OTWARTA | otwarta | -260.3 |
+| USDCHF | long | 2023-08-03 | 2026-11-28 | 1 212 | 833 | OTWARTA | otwarta | -387.1 |
+| USDCHF | long | 2023-08-10 | 2026-11-28 | 1 205 | 828 | OTWARTA | otwarta | -412.8 |
+| USDCHF | long | 2023-08-17 | 2026-11-28 | 1 198 | 823 | OTWARTA | otwarta | -427.3 |
+| USDCHF | long | 2023-08-30 | 2026-11-28 | 1 185 | 814 | OTWARTA | otwarta | -426.0 |
+| USDCHF | long | 2023-11-29 | 2026-11-28 | 1 095 | 751 | OTWARTA | otwarta | -413.9 |
+| USDCHF | long | 2023-12-06 | 2026-11-28 | 1 088 | 746 | OTWARTA | otwarta | -394.3 |
+| USDCHF | long | 2023-12-13 | 2026-11-28 | 1 081 | 741 | OTWARTA | otwarta | -396.2 |
 
 ## Walidacja
 
-- **Benchmark losowych wejść** (1000 losowań, te same pary, kierunki i wyjście): wynik 649.13 pips/transakcję, percentyl **100.0** (losowe: 5%=-87.93, mediana=75.55, 95%=251.07).
+- **Benchmark losowych wejść** (1000 losowań, te same pary, kierunki i wyjście): wynik 635.34 pips/transakcję, percentyl **100.0** (losowe: 5%=-126.98, mediana=49.44, 95%=232.92).
 
-- **Deflated Sharpe Ratio**: 1.000 (Sharpe na transakcję 3.348, próg przy 1 próbach 0.000).
+- **Deflated Sharpe Ratio**: 1.000 (Sharpe na transakcję 2.959, próg przy 1 próbach 0.000).
 
 - **PBO** (CSCV, — bloków, 1 wariantów): — — szansa, że najlepszy wariant IS wypada poniżej mediany poza próbą.
 
-- **Walk-forward** (okna kotwiczone, wybór najlepszego wariantu przed każdym oknem): 89 transakcji, śr. 500.18 pips, 5.40 R.
+- **Walk-forward** (okna kotwiczone, wybór najlepszego wariantu przed każdym oknem): 90 transakcji, śr. 516.32 pips, 6.52 R.
 
-- **Bootstrap 95%** średnich pipsów: całość [583.84; 713.54], OOS [432.38; 593.81].
+- **Bootstrap 95%** średnich pipsów: całość [578.03; 692.28], OOS [457.31; 596.62].
 
-- **Spread**: ×1 649.13, ×1,5 648.31, ×2 647.50 pips/transakcję.
+- **Spread**: ×1 635.34, ×1,5 634.53, ×2 633.71 pips/transakcję.
 
 - TP i SL w tej samej świecy bez rozstrzygnięcia: 0.00% transakcji.
 
-- **Noce (swap pominięty, O5)**: średnio 644.2 nocy na transakcję, 100% transakcji przez 21:00 UTC; wynik netto przy koszcie nocy 0,5 pipsa: 327.02, 1 pips: 4.92 pips/transakcję.
+- **Noce (swap pominięty, O5)**: średnio 644.4 nocy na transakcję, 100% transakcji przez 21:00 UTC; wynik netto przy koszcie nocy 0,5 pipsa: 313.12, 1 pips: -9.11 pips/transakcję.
+
+- **Korelacja z innymi strategiami** (D-075, tygodniowe sumy R najlepszego wariantu, min. 26 wspólnych tygodni): D2 +0.49, D4 v2 +0.41, D3 +0.26, 5 X EMA +0.20, 4H +0.16, power of 3 +0.16, Strategia 6 -0.12, Powrót v2 jedna para +0.11. Niska (|r| < 0,3) = dobry składnik księgi.
+
+## Forward test od zamrożenia (W4, D-056)
+
+- Zamrożona 2026-11-30; oceniany wariant: poziomy TP/SL ze strategii, bez limitu czasu (zamrożony, nie ranking); oczekiwanie sprzed zamrożenia: 635.34 pips / 7.72 R na transakcję (160 transakcji).
+- Jeszcze żadnej transakcji od zamrożenia.
 
 ## Znane ograniczenia
 
 - Dane: świece dzienne Yahoo (D-058) — historia od ok. 2003; stara historia Yahoo ma pojedyncze brakujące dni i świece płaskie (odrzucone w warstwie czyszczenia). Yahoo nie podaje bid/ask ani wolumenu.
 
-- Brak swapów. Spread stały z tabeli. TP i SL w tej samej świecy D1 — przyjmowany SL (brak danych wewnątrz świecy).
+- Swapy: tabela 0 (O5: swapy = 0, tabela niewypełniona) (D-075; przy 0 — pominięte, O5). Spread stały z tabeli. TP i SL w tej samej świecy D1 — przyjmowany SL (brak danych wewnątrz świecy).
 
 - Kapitał: zwrot liczony na nominale w walucie kwotowanej (dla EUR/GBP, EUR/JPY, USD/JPY, USD/CHF, USD/CAD przybliżenie — pomija zmianę kursu przeliczenia w trakcie transakcji).
 
 - Benchmark losowy nie stosuje reguły jednej pozycji na parę.
 
-- **Pozycje otwarte (D-061, wyjście bez limitu czasu):** 20 z 159 transakcji (12.6%) nie zamknęło się do końca danych — liczone po ostatnim close jako wynik niezrealizowany; średnio 235.82 pips netto na pozycję. Wynik realny zależy od tego, czy cena jeszcze wróci do poziomu; nie ma stopu, więc przegrywająca pozycja trwa.
+- **Pozycje otwarte (D-061, wyjście bez limitu czasu):** 20 z 160 transakcji (12.5%) nie zamknęło się do końca danych — liczone po ostatnim close jako wynik niezrealizowany; średnio 143.46 pips netto na pozycję. Wynik realny zależy od tego, czy cena jeszcze wróci do poziomu; nie ma stopu, więc przegrywająca pozycja trwa.
 
 ## Kod strategii
 
