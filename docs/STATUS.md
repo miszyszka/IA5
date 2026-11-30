@@ -2,6 +2,10 @@
 
 Aktualizowany na koniec każdej sesji (zasada G5 w `CLAUDE.md`).
 
+## 2026-11-30 — przeszukanie H1 (187 tys. reguł + 28 testów z góry), strategia „cofnięcie w trendzie waluty H1”, CLAUDE.md 0.76
+
+- Przeszukanie H1 na ślepo nieodróżnialne od przebiegów zerowych; sygnał D1 wykonany na H1 o 8/12/16: 18/18 dodatnich; mechanizm w skali godzin i zakres Azji ujemne. Zrobione: `research/szukanie_h1/`, `strategies/examples/cofniecie_w_trendzie_waluty_h1.py`. Następne: liczenie na Macu obu wersji, porównanie i korelacja.
+
 ## 2026-11-30 — szerokie przeszukanie D1 (230 tys. reguł + 8 tys. drążenia), strategia „cofnięcie w trendzie waluty”, CLAUDE.md 0.75
 
 - v3 mały TP (EUR/USD, z-score) — do policzenia. Zrobione: `research/szukanie_d1/` (ocena miesięczna, przebiegi zerowe: 19 vs mediana 0), `strategies/examples/cofniecie_w_trendzie_waluty.py`. Lata 2022–2026 otwarte raz: 12/12 wersji dodatnich, przewaga ~½ z IS. Następne: liczenie na Macu, zamrożenie i forward.
