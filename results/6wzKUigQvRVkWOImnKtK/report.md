@@ -1,6 +1,6 @@
 # Raport strategii: D4
 
-Run `20261130-175859` · silnik 0.15.0 · kod `eacbc8e0c92d8c83` · dane `45a42787bd6103ca`
+Run `20261130-210152` · silnik 0.15.0 · kod `eacbc8e0c92d8c83` · dane `45a42787bd6103ca`
 
 ## Werdykt: 🟢 ZIELONY — wszystkie testy zaliczone
 
@@ -25,7 +25,7 @@ Hipoteza zapisana PRZED liczeniem.
 
 - Pary: AUDUSD, EURGBP, EURJPY, EURUSD, GBPUSD, USDCAD, USDCHF, USDJPY; świece D1 od 1996-10-30 do 2026-11-27; źródło: yahoo.
 
-- In-sample do 2019-05-21, out-of-sample (ostatnie 25%) od tej daty. Ranking i wybór wariantu tylko po IS. OOS tego okresu widziało już 6 wersji kodu strategii i 15 kandydatów eksploracji; ta strategia: 1 wersji. To dużo — OOS traci czystość; prawdziwym testem jest forward od zamrożenia (W4).
+- In-sample do 2019-05-21, out-of-sample (ostatnie 25%) od tej daty. Ranking i wybór wariantu tylko po IS. OOS tego okresu widziało już 8 wersji kodu strategii i 15 kandydatów eksploracji; ta strategia: 1 wersji. To dużo — OOS traci czystość; prawdziwym testem jest forward od zamrożenia (W4).
 
 - Świece dzienne (D-058): sygnał na zamknięciu dnia (północ w Londynie), wejście na open następnego dnia; okno B11 nie dotyczy; wyjście na dowolnej świecy, także po nocy i weekendzie (D-032). TP i SL w tej samej świecy: przyjęty SL (pesymistycznie — świece D1 nie mówią, co padło pierwsze; transakcja z flagą `ambiguous`, B5) — na świecach dziennych ten pesymizm jest większy niż na H1: ciasne TP/SL w ATR dziennym często mieszczą się w jednej świecy..
 
