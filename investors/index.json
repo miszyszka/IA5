@@ -6,8 +6,8 @@
    "capital": 10000.0,
    "pct": 10.0,
    "start": 1794328948,
-   "computedAt": 1796058112,
-   "dataTo": 1796058000,
+   "computedAt": 1796061714,
+   "dataTo": 1796061600,
    "equity": 10993.77,
    "return_pct": 9.938,
    "closed": 21,
@@ -15,6 +15,23 @@
    "strategies": [
     "RSI 2",
     "Powrót"
+   ],
+   "errors": 0
+  },
+  {
+   "id": "vGMVgQpgc1nmlEXzoehb",
+   "name": "D4",
+   "capital": 10000.0,
+   "pct": 5.0,
+   "start": 1796060440,
+   "computedAt": 1796061733,
+   "dataTo": 1796061600,
+   "equity": 10000.0,
+   "return_pct": 0.0,
+   "closed": 0,
+   "open": 0,
+   "strategies": [
+    "D4"
    ],
    "errors": 0
   }
