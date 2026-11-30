@@ -2,6 +2,19 @@
 
 Aktualizowany na koniec każdej sesji (zasada G5 w `CLAUDE.md`).
 
+## 2026-11-30 — REV: wykresy wartości konta i wypłata kapitału (D-078), CLAUDE.md 0.71
+
+**Zrobione (na prośbę Michała)**
+- Trzy wykresy w REV, dzień po dniu: (1) wartość konta po przewalutowaniu na PLN po kursie z danego dnia, (2) gdyby cały kapitał leżał w złotówkach, (3) złotówki z 2% rocznie i dzienną kapitalizacją. Przy każdym: wartość teraz i różnica wobec konta.
+- Panel „Wpłata i wypłata kapitału” (przełącznik Wpłacam / Wypłacam, „całe saldo”, potwierdzenie, usuwanie z historii, CSV).
+- `rev/state.json` ma nowe pole `fx_hist` (dzienne kursy do PLN, ~800 dni); liczy je `ia5 live` w Actions co godzinę, wykresy liczy strona.
+- Data „od” przy wykresach: domyślnie dzień pierwszego wejścia na REV z saldami, można cofnąć.
+- Testy: `tests/web/rev.test.mjs` (wypłata, trzy krzywe na policzonym przykładzie), `tests/test_rev_live.py::test_fx_hist_…`.
+
+**Do zrobienia przez Michała:** `git pull` na Macu + restart `ia5 start` (Actions policzą `fx_hist` same po wdrożeniu); wykresy pojawią się po pierwszym przeliczeniu. Zmiany kapitału wpisuj we wpłacie/wypłacie, nie w saldach.
+
+**Znane ograniczenia:** wykres kończy się na ostatnim zamkniętym dniu; wpłata dziś pojawi się na wykresie po zamknięciu dnia; widok w przeglądarce nie był sprawdzony na żywej stronie (tylko logika w testach).
+
 ## 2026-11-29 — REV: dodatkowy kapitał (D-077), CLAUDE.md 0.70
 
 **Zrobione (na prośbę Michała: „w oknie REV musi też być opcja dodania dodatkowego kapitału”)**

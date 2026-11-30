@@ -5,6 +5,12 @@ Najnowsze na górze.
 
 ---
 
+### D-078 · 2026-11-30 · REV: wypłata kapitału i trzy wykresy wartości konta
+- **Decyzja:** (1) wypłata kapitału jako `tx` `{type: "wd", from, fromAmt}`, znacznik początku wykresów jako `{type: "start", at}` — bez zmiany reguł Firestore. (2) `rev/state.json` dostaje `fx_hist` (dzienne kursy do PLN, ~800 dni, ta sama warstwa czyszczenia co wycena systemu); wykresy liczy przeglądarka. (3) Trzy krzywe: wartość walut po kursie dnia; kapitał trzymany w PLN (wpłaty/wypłaty po kursie dnia zdarzenia, przewalutowania neutralne, opłaty pominięte); PLN z 2% rocznie, kapitalizacja dzienna `(1+0,02/365)` za każdy dzień kalendarzowy.
+- **Powód:** Michał: wykres „co by było, gdybym dziś przewalutował na złotówki”, „gdybym trzymał wszystko w złotówkach”, „gdyby złotówki zarabiały 2% dziennie kapitalizowane”, plus wypłata kapitału.
+- **Ograniczenie:** salda sprzed początku śledzenia = dzisiejsze salda cofnięte o zapisane transakcje; ręczna zmiana salda (bez wpłaty/wypłaty) zniekształca wykres wstecz. Wykres kończy się na ostatnim zamkniętym dniu.
+- **Odrzucone:** osobna lista w dokumencie `wallet/rev` (nowe reguły Firestore); migawki sald zapisywane co dzień (wymagałyby działającej strony albo odczytu Firestore przez Maca, R8).
+
 ### D-077 · 2026-11-29 · REV: dodatkowy kapitał jako wpłata w dzienniku konta
 - **Decyzja:** wpłata kapitału zapisywana w `wallet/rev.tx` jako `{type: "dep", to, toAmt, at, id}`; zwiększa saldo, wchodzi do historii i CSV, usuwalna.
 - **Powód:** Michał: w oknie REV musi być opcja dodania dodatkowego kapitału. Zapis w `tx` nie wymaga zmiany `firestore.rules` (`hasOnly balances, tx, updatedAt`).

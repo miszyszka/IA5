@@ -160,6 +160,20 @@ def _decision(st: dict, research: dict, ready: dict, D: int, exp_day: str) -> No
     st["last_decision"] = int(D)
 
 
+FX_HIST_DAYS = 800   # D-078: historia kursów złotówkowych dla wykresów „Mojego konta” (strona nie czyta świec z gałęzi data)
+
+
+def fx_history(ready: dict[str, pd.DataFrame], universe: list[str], now: int) -> dict:
+    """Dzienne kursy walut do PLN (zamknięcia dni roboczych, ta sama warstwa czyszczenia co wycena systemu) z ostatnich
+    ~800 dni: { days: [close_ts…], px: { WALUTA: [kurs…] } } — PLN pomijamy (zawsze 1). Brak notowania = ostatni znany kurs."""
+    daily = daily_panel(ready, universe, from_ts=now - FX_HIST_DAYS * 86400, to_ts=now).ffill()
+    if not len(daily):
+        return {"days": [], "px": {}}
+    cols = [b for b in universe if b != BASE and b in daily.columns]
+    return {"days": [int(d) for d in daily.index.to_numpy("int64")],
+            "px": {b: [None if not np.isfinite(x) else round(float(x), 7) for x in daily[b].to_numpy(float)] for b in cols}}
+
+
 def live_step(prev: dict | None, research: dict, ready: dict[str, pd.DataFrame], now: int,
               infos: dict | None = None) -> dict:
     """Portfel do chwili `now`: przeskalowania, potem po kolei dni wyceny i wtorkowe przeliczenia, aż do pierwszego
@@ -227,6 +241,8 @@ def live_step(prev: dict | None, research: dict, ready: dict[str, pd.DataFrame],
                            "total": float(tot), "equal_total": float(st["valuation"][-1][2]),
                            "targets": last_rb.get("targets", {}), "scores": last_rb.get("scores", {}),
                            "value_score": last_rb.get("value_score", {}), "trend_score": last_rb.get("trend_score", {})}
+    if frames:
+        st["fx_hist"] = fx_history(ready, universe, now)   # D-078
     nd = st["last_decision"]
     st["next_rebalance"] = int(next_decision(nd + 3600) if nd is not None else start)
     st["computedAt"] = int(now)

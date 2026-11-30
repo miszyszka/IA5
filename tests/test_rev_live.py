@@ -272,3 +272,15 @@ def test_overlay_variants_live_stepwise_equals_once(raw, vid):
     assert max(st["rebalances"][-1]["weights"].values()) <= 0.75 + 1e-9
     if vid.endswith("+S"):
         assert any(v is not None for v in st["cost"].values())
+
+
+def test_fx_hist_daily_rates_for_wallet_charts(raw):
+    """D-078: state.json niesie dzienne kursy do PLN (strona liczy z nich wykresy konta)."""
+    now = ts("2026-12-01 09:00")
+    r, i = ready_at(raw, now)
+    st = roundtrip(live_step(None, research(), r, now, i))
+    fx = st["fx_hist"]
+    assert len(fx["days"]) > 300 and fx["days"] == sorted(fx["days"]) and fx["days"][-1] <= now
+    assert "PLN" not in fx["px"] and set(fx["px"]) >= {"EUR", "CHF"}
+    assert all(len(v) == len(fx["days"]) for v in fx["px"].values())
+    assert abs(fx["px"]["EUR"][-1] - st["last_px"]["EUR"]) < 1e-3 * st["last_px"]["EUR"]   # ostatni kurs = wycena systemu

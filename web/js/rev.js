@@ -1,11 +1,12 @@
 // Zakładka REV (D-063, uproszczona w D-074; karty walut — wybór z prototypu): moje prawdziwe konto walutowe wobec systemu.
 // System (podział i kursy) — rev/state.json z gałęzi data. Moje salda i moje przewalutowania — Firestore wallet/rev
 // (1 odczyt przy wejściu + zmiany, 1 zapis na zmianę), kopia w przeglądarce; bez logowania albo bez reguł — tylko przeglądarka.
+import { plnLines } from './charts.js';
 import { getJSON } from './data.js';
 import { saveWallet, watchWallet } from './fb.js';
 import {
-  applyTx, candleDay, checkDeposit, checkTx, countdown, fmtRate, fmtWarsaw, inputValue, isDeposit, minConversionPln, money, nextDecisionMs,
-  normWallet, parseAmount, planConversions, verdictBadge, walletCSV, walletCurrencies, walletRows,
+  applyTx, candleDay, checkDeposit, checkTx, checkWithdrawal, countdown, fmtRate, fmtWarsaw, inputValue, isDeposit, isRecord, isStart, isWithdrawal, minConversionPln, money, nextDecisionMs,
+  normWallet, parseAmount, planConversions, startOf, verdictBadge, walletCSV, walletCurrencies, walletHistory, walletRows, warsawToUtc,
 } from './revlogic.js';
 import { $, download, h, num, store, toast } from './util.js';
 
@@ -16,7 +17,7 @@ const W = { data: normWallet(readLocal()), mode: 'nologin', err: null, unsub: nu
 const keyOf = (d) => JSON.stringify({ b: d.balances, t: d.tx });
 const hasData = (d) => d.tx.length > 0 || Object.values(d.balances).some((x) => x);
 
-const ui = { form: { from: 'PLN', fromAmt: '', to: '', toAmt: '', fee: '', feeCur: '' }, dep: { cur: 'PLN', amt: '' }, toHint: '', more: 10, allCur: false };
+const ui = { form: { from: 'PLN', fromAmt: '', to: '', toAmt: '', fee: '', feeCur: '' }, dep: { cur: 'PLN', amt: '', mode: 'dep' }, toHint: '', more: 10, allCur: false };
 const refs = {};   // komórki liczone na żywo (bez przebudowy pól, żeby nie gubić kursora)
 const zl = (x) => `${num(x, 2)} zł`;
 const day = (ts) => (ts ? fmtWarsaw(ts).slice(0, 10) : '—');
@@ -287,21 +288,31 @@ async function submit(st) {
   if (await persist()) toast('Zapisano. Stan konta zaktualizowany.', 'ok');
 }
 
-// ---------- dodatkowy kapitał (D-077) ----------
+// ---------- wpłata i wypłata kapitału (D-077, D-078) ----------
+
+const isWd = () => ui.dep.mode === 'wd';
 
 function depositPanel(st) {
   const codes = walletCurrencies(st);
   if (!codes.includes(ui.dep.cur)) ui.dep.cur = codes[0] || 'PLN';
   refs.depInfo = h('div', { class: 'rev-quote' });
-  const amt = h('input', { type: 'text', inputmode: 'decimal', class: 'amt', 'aria-label': 'Kwota wpłaty', placeholder: '0,00', value: ui.dep.amt,
+  const amt = h('input', { type: 'text', inputmode: 'decimal', class: 'amt', 'aria-label': 'Kwota', placeholder: '0,00', value: ui.dep.amt,
     oninput: (e) => { ui.dep.amt = e.target.value; e.target.classList.toggle('bad', Number.isNaN(parseAmount(e.target.value))); depQuote(); },
     onkeydown: (e) => { if (e.key === 'Enter') submitDeposit(st); } });
-  const sel = h('select', { 'aria-label': 'Waluta wpłaty', onchange: (e) => { ui.dep.cur = e.target.value; depQuote(); } },
+  const sel = h('select', { 'aria-label': 'Waluta', onchange: (e) => { ui.dep.cur = e.target.value; depQuote(); } },
     ...codes.map((c) => h('option', { value: c, selected: ui.dep.cur === c }, c)));
-  const p = panel('Dodatkowy kapitał', 'wpłaciłeś więcej pieniędzy na konto? dopisz je tutaj',
+  const seg = (mode, label) => h('button', { class: `btn ${ui.dep.mode === mode ? 'accent' : 'ghost'} small`, 'aria-pressed': String(ui.dep.mode === mode),
+    onclick: () => { ui.dep.mode = mode; render(); } }, label);
+  const all = isWd() ? h('button', { class: 'link small', onclick: () => {
+    ui.dep.amt = inputValue(Number(W.data.balances[ui.dep.cur]) || 0, ui.dep.cur);
+    render();
+  } }, 'całe saldo') : '';
+  const p = panel('Wpłata i wypłata kapitału', isWd() ? 'wypłaciłeś pieniądze z konta? zaznacz ile' : 'wpłaciłeś więcej pieniędzy na konto? dopisz je tutaj',
+    h('div', { class: 'row wrap', style: 'gap:6px;margin-bottom:10px' }, seg('dep', 'Wpłacam'), seg('wd', 'Wypłacam')),
     h('div', { class: 'txform' },
-      h('label', {}, 'Dopłacam', h('span', { class: 'pair' }, amt, sel)),
-      h('button', { class: 'btn accent', onclick: () => submitDeposit(st) }, 'Dodaj…')),
+      h('label', {}, isWd() ? 'Wypłacam' : 'Dopłacam', h('span', { class: 'pair' }, amt, sel)),
+      all,
+      h('button', { class: 'btn accent', onclick: () => submitDeposit(st) }, isWd() ? 'Wypłać…' : 'Dodaj…')),
     refs.depInfo);
   depQuote();
   return p;
@@ -311,8 +322,13 @@ function depQuote() {
   const st = store.state.rev;
   if (!refs.depInfo || !st) return;
   const v = parseAmount(ui.dep.amt);
-  if (!v || Number.isNaN(v)) { refs.depInfo.replaceChildren(h('span', { class: 'muted' }, 'Kwota zwiększy saldo wybranej waluty, a plan przewalutowań przeliczy się od razu.')); return; }
-  const c = checkDeposit({ cur: ui.dep.cur, amt: v }, W.data.balances, st.last_px);
+  if (!v || Number.isNaN(v)) {
+    refs.depInfo.replaceChildren(h('span', { class: 'muted' }, isWd() ? 'Kwota zmniejszy saldo wybranej waluty, a plan przewalutowań przeliczy się od razu.'
+      : 'Kwota zwiększy saldo wybranej waluty, a plan przewalutowań przeliczy się od razu.'));
+    return;
+  }
+  const d = { cur: ui.dep.cur, amt: v };
+  const c = isWd() ? checkWithdrawal(d, W.data.balances, st.last_px) : checkDeposit(d, W.data.balances, st.last_px);
   refs.depInfo.replaceChildren(...(c.ok
     ? [h('div', { class: 'row wrap' }, h('span', {}, 'saldo ', h('b', {}, `${money(Number(W.data.balances[ui.dep.cur]) || 0, ui.dep.cur)} → ${money(c.after[ui.dep.cur], ui.dep.cur)}`)),
       c.pln != null ? h('span', { class: 'muted' }, `≈ ${zl(c.pln)}`) : '')]
@@ -320,14 +336,15 @@ function depQuote() {
 }
 
 async function submitDeposit(st) {
+  const wd = isWd();
   const d = { cur: ui.dep.cur, amt: parseAmount(ui.dep.amt) ?? 0 };
-  const c = checkDeposit(d, W.data.balances, st.last_px);
+  const c = wd ? checkWithdrawal(d, W.data.balances, st.last_px) : checkDeposit(d, W.data.balances, st.last_px);
   if (!c.ok) { depQuote(); toast(c.errors[0], 'bad', 6000); return; }
   const ok = await new Promise((resolve) => {
     const done = (v) => { dlg.close(); resolve(v); };
     const dlg = h('dialog', { class: 'modal small rev-confirm' },
-      h('h3', {}, 'Dodać ten kapitał do konta?'),
-      h('div', { class: 'leg big' }, h('b', {}, `+ ${money(d.amt, d.cur)}`)),
+      h('h3', {}, wd ? 'Wypłacić ten kapitał z konta?' : 'Dodać ten kapitał do konta?'),
+      h('div', { class: 'leg big' }, h('b', {}, `${wd ? '−' : '+'} ${money(d.amt, d.cur)}`)),
       h('dl', {}, h('dt', {}, `stan ${d.cur}`), h('dd', {}, `${money(Number(W.data.balances[d.cur]) || 0, d.cur)} → ${money(c.after[d.cur], d.cur)}`),
         h('dt', {}, 'wartość'), h('dd', {}, c.pln == null ? '—' : zl(c.pln))),
       h('div', { class: 'row end' }, h('button', { class: 'btn ghost', onclick: () => done(false) }, 'Wróć'), h('button', { class: 'btn accent', onclick: () => done(true) }, 'Potwierdź i zapisz')));
@@ -336,26 +353,97 @@ async function submitDeposit(st) {
     dlg.showModal();
   });
   if (!ok) return;
-  const tx = { id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, at: Math.floor(Date.now() / 1000), type: 'dep', to: d.cur, toAmt: d.amt,
+  const base = { id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, at: Math.floor(Date.now() / 1000),
     pxDay: candleDay(st.today?.ts), mkt: st.last_px?.[d.cur] ? { [d.cur]: st.last_px[d.cur] } : {} };
+  const tx = wd ? { ...base, type: 'wd', from: d.cur, fromAmt: d.amt } : { ...base, type: 'dep', to: d.cur, toAmt: d.amt };
   W.data = { ...W.data, balances: c.after, tx: [...W.data.tx, tx] };
   ui.dep.amt = '';
   render();
-  if (await persist()) toast('Dodano kapitał. Plan przewalutowań przeliczony.', 'ok');
+  if (await persist()) toast(wd ? 'Zapisano wypłatę. Plan przewalutowań przeliczony.' : 'Dodano kapitał. Plan przewalutowań przeliczony.', 'ok');
+}
+
+// ---------- wykresy konta (D-078) ----------
+
+/** Znacznik początku wykresów: pierwszy raz, gdy są salda, a nie ma żadnego zapisu — od dziś. */
+function ensureStart() {
+  if (W.mode === 'loading' || W.data.tx.length) return;
+  if (!Object.values(W.data.balances).some((x) => x > 0)) return;
+  W.data = { ...W.data, tx: [{ id: `s${Date.now().toString(36)}`, at: Math.floor(Date.now() / 1000), type: 'start' }] };
+  persist();
+}
+
+function setStart(dateStr) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr || '');
+  if (!m) return;
+  const at = Math.floor(warsawToUtc(+m[1], +m[2], +m[3], 0, 0) / 1000);
+  const earliest = Math.min(...W.data.tx.filter((t) => !isStart(t)).map((t) => t.at), Infinity);
+  if (at > earliest) toast(`Pierwsza zapisana transakcja jest z ${fmtWarsaw(earliest).slice(0, 10)} — wykres nie może zacząć się później.`, 'bad', 7000);
+  const rest = W.data.tx.filter((t) => !isStart(t));
+  W.data = { ...W.data, tx: [...rest, { id: `s${Date.now().toString(36)}`, at, type: 'start' }] };
+  render();
+  persist();
+}
+
+const CHARTS = [
+  { key: 'now', title: 'Gdybym dziś przewalutował wszystko na złotówki', hint: 'wartość wszystkich walut po kursie z danego dnia', color: '--accent' },
+  { key: 'hold', title: 'Gdybym cały kapitał trzymał w złotówkach', hint: 'wpłaty i wypłaty po kursie z dnia zdarzenia; przewalutowania nic nie zmieniają', color: '--text' },
+  { key: 'save', title: 'Złotówki z oprocentowaniem 2% rocznie', hint: 'dzienna kapitalizacja, 365 dni w roku', color: '--ok' },
+];
+
+function chartsPanel(st) {
+  const startTs = startOf(W.data.tx);
+  const hist = st.fx_hist?.days?.length ? walletHistory(W.data.balances, W.data.tx, st.fx_hist) : null;
+  refs.charts = { hist, boxes: {} };
+  const dateIn = h('input', { type: 'date', class: 'amt', 'aria-label': 'Wykresy od dnia', value: startTs ? fmtWarsaw(startTs).slice(0, 10) : '',
+    onchange: (e) => setStart(e.target.value) });
+  const head = h('div', { class: 'phead' }, h('h3', {}, 'Wartość mojego konta w czasie'),
+    h('span', { class: 'hint' }, 'odświeża się codziennie po zamknięciu dnia · zmiany kapitału wpisuj we wpłacie i wypłacie, nie w saldach'),
+    h('label', { class: 'muted small', style: 'margin-left:auto' }, 'od ', dateIn));
+  if (!st.fx_hist?.days?.length) {
+    return h('section', { class: 'panel' }, head, h('p', { class: 'muted' }, 'Historia kursów pojawi się po najbliższym przeliczeniu systemu (najwyżej godzina).'));
+  }
+  if (!hist || hist.ts.length < 2) {
+    return h('section', { class: 'panel' }, head, h('p', { class: 'muted' }, startTs
+      ? 'Wykresy zaczną się po zamknięciu pierwszego dnia od początku śledzenia. Możesz ustawić wcześniejszą datę „od”.'
+      : 'Wpisz salda walut — wykresy zaczną się od dziś.'));
+  }
+  const last = (a) => a[a.length - 1];
+  const diff = (x) => `${x >= 0 ? '+' : ''}${num(x, 2)} zł`;
+  const boxes = CHARTS.map((c) => {
+    const el = h('div', { class: 'chart' });
+    refs.charts.boxes[c.key] = el;
+    const v = last(hist[c.key]);
+    return h('section', { class: 'panel' },
+      h('div', { class: 'phead' }, h('h3', {}, c.title), h('span', { class: 'hint' }, c.hint)),
+      h('div', { class: 'row wrap', style: 'gap:6px 24px;margin-bottom:6px' },
+        h('span', {}, 'teraz ', h('b', { class: 'mono' }, zl(v))),
+        c.key === 'now' ? '' : h('span', { class: 'muted' }, `konto wobec tego wykresu: ${diff(last(hist.now) - v)}`)),
+      el);
+  });
+  return h('div', { class: 'rev-charts' }, head, ...boxes);
+}
+
+function drawCharts() {
+  const c = refs.charts;
+  if (!c?.hist) return;
+  for (const spec of CHARTS) {
+    const el = c.boxes[spec.key];
+    if (el?.isConnected) plnLines(el, [{ name: spec.title, ts: c.hist.ts, values: c.hist[spec.key], color: spec.color }], [], [], 'zł');
+  }
 }
 
 // ---------- moje przewalutowania ----------
 
 function historyPanel() {
-  const tx = [...W.data.tx].sort((a, b) => b.at - a.at);
+  const tx = W.data.tx.filter(isRecord).sort((a, b) => b.at - a.at);
   const shown = tx.slice(0, ui.more);
   const del = async (t) => {
     const back = applyTx(W.data.balances, t, -1);
     if (isDeposit(t) && back[t.to] < -0.005) { toast(`Nie da się usunąć wpłaty: ${t.to} byłoby na minusie (część już przewalutowana). Najpierw usuń późniejsze przewalutowania.`, 'bad', 8000); return; }
     const ok = await new Promise((resolve) => {
       const done = (v) => { dlg.close(); resolve(v); };
-      const dlg = h('dialog', { class: 'modal small' }, h('h3', {}, isDeposit(t) ? 'Usunąć tę wpłatę?' : 'Usunąć tę transakcję?'),
-        h('p', {}, `${isDeposit(t) ? `wpłata ${money(t.toAmt, t.to)}` : `${money(t.fromAmt, t.from)} → ${money(t.toAmt, t.to)}`} z ${fmtWarsaw(t.at)}. Salda wrócą do stanu sprzed niej: `
+      const dlg = h('dialog', { class: 'modal small' }, h('h3', {}, isDeposit(t) ? 'Usunąć tę wpłatę?' : isWithdrawal(t) ? 'Usunąć tę wypłatę?' : 'Usunąć tę transakcję?'),
+        h('p', {}, `${isDeposit(t) ? `wpłata ${money(t.toAmt, t.to)}` : isWithdrawal(t) ? `wypłata ${money(t.fromAmt, t.from)}` : `${money(t.fromAmt, t.from)} → ${money(t.toAmt, t.to)}`} z ${fmtWarsaw(t.at)}. Salda wrócą do stanu sprzed niej: `
           + [...new Set([t.from, t.to, t.feeCur || t.from].filter(Boolean))].map((c) => money(back[c], c)).join(', ') + '.'),
         h('div', { class: 'row end' }, h('button', { class: 'btn ghost', onclick: () => done(false) }, 'Anuluj'), h('button', { class: 'btn danger', onclick: () => done(true) }, 'Usuń')));
       dlg.addEventListener('close', () => { dlg.remove(); resolve(false); });
@@ -367,10 +455,14 @@ function historyPanel() {
     render();
     persist();
   };
-  return panel('Moje przewalutowania', tx.length ? `${tx.length} · tylko to, co zapisałeś (przewalutowania i wpłaty)` : '',
+  return panel('Moje przewalutowania', tx.length ? `${tx.length} · tylko to, co zapisałeś (przewalutowania, wpłaty i wypłaty)` : '',
     tx.length ? h('div', { class: 'tablewrap' }, h('table', { class: 'data static compact' },
       h('thead', {}, h('tr', {}, ...['data', 'sprzedane', 'otrzymane', 'kurs', 'opłata', 'koszt wobec rynku', ''].map((l, i) => h('th', { class: i && i < 6 ? 'r' : '' }, l)))),
-      h('tbody', {}, ...shown.map((t) => (isDeposit(t) ? h('tr', {},
+      h('tbody', {}, ...shown.map((t) => (isWithdrawal(t) ? h('tr', {},
+        h('td', { class: 'txt' }, fmtWarsaw(t.at)), h('td', { class: 'r' }, `− ${money(t.fromAmt, t.from)}`), h('td', { class: 'txt' }, 'wypłata kapitału'),
+        h('td', { class: 'r' }, '—'), h('td', { class: 'r' }, '—'), h('td', { class: 'r' }, '—'),
+        h('td', { class: 'r' }, h('button', { class: 'btn ghost small icon', title: 'Usuń (cofa zmianę salda)', 'aria-label': 'Usuń wypłatę', onclick: () => del(t) }, '✕')))
+        : isDeposit(t) ? h('tr', {},
         h('td', { class: 'txt' }, fmtWarsaw(t.at)), h('td', { class: 'txt', colspan: 1 }, 'wpłata kapitału'), h('td', { class: 'r' }, `+ ${money(t.toAmt, t.to)}`),
         h('td', { class: 'r' }, '—'), h('td', { class: 'r' }, '—'), h('td', { class: 'r' }, '—'),
         h('td', { class: 'r' }, h('button', { class: 'btn ghost small icon', title: 'Usuń (cofa zmianę salda)', 'aria-label': 'Usuń wpłatę', onclick: () => del(t) }, '✕')))
@@ -397,8 +489,10 @@ function render() {
     return;
   }
   const red = res?.verdict?.color === 'red' ? h('div', { class: 'banner warn' }, 'Metoda nie pokonała równego podziału na sprawdzianie — kieruj się nią ostrożnie.') : '';
-  root.replaceChildren(header(st, res), err, red, accountPanel(st), depositPanel(st), formPanel(st), historyPanel());
+  root.replaceChildren(header(st, res), err, red, accountPanel(st), chartsPanel(st), depositPanel(st), formPanel(st), historyPanel());
   quote();
+  requestAnimationFrame(drawCharts);
+  ensureStart();
 }
 
 export function renderRev() { render(); }

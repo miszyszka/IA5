@@ -160,6 +160,8 @@ export function applyTx(balances, tx, sign = 1) {
   const b = { ...balances };
   const add = (c, x) => { b[c] = r6((Number(b[c]) || 0) + x); };
   if (tx.type === 'dep') { add(tx.to, sign * tx.toAmt); return b; }   // D-077: wpłata dodatkowego kapitału — tylko przybywa
+  if (tx.type === 'wd') { add(tx.from, -sign * tx.fromAmt); return b; }   // D-078: wypłata kapitału — tylko ubywa
+  if (tx.type === 'start') return b;   // D-078: znacznik początku wykresów konta — bez wpływu na salda
   add(tx.from, -sign * tx.fromAmt);
   if (tx.fee) add(tx.feeCur || tx.from, -sign * tx.fee);
   add(tx.to, sign * tx.toAmt);
@@ -168,6 +170,86 @@ export function applyTx(balances, tx, sign = 1) {
 
 /** Wpłata dodatkowego kapitału (D-077): zapisana jak transakcja z `type: 'dep'` (bez zmiany reguł Firestore). */
 export const isDeposit = (t) => t?.type === 'dep';
+/** Wypłata kapitału (D-078): `{ type: 'wd', from, fromAmt }`. */
+export const isWithdrawal = (t) => t?.type === 'wd';
+/** Znacznik początku wykresów konta (D-078): `{ type: 'start', at }`. */
+export const isStart = (t) => t?.type === 'start';
+/** Zapisy do historii i CSV: wszystko poza znacznikiem początku. */
+export const isRecord = (t) => !isStart(t);
+
+/** Sprawdzenie wypłaty: nie więcej niż saldo danej waluty. */
+export function checkWithdrawal(d, balances, px) {
+  const errors = [];
+  const have = Number(balances?.[d.cur]) || 0;
+  if (!d.cur) errors.push('Wybierz walutę.');
+  if (!(d.amt > 0) || !Number.isFinite(d.amt)) errors.push('Wpisz kwotę wypłaty (większą od zera).');
+  else if (d.amt > have + 0.005) errors.push(`Na koncie masz ${money(have, d.cur)}, a chcesz wypłacić ${money(d.amt, d.cur)}.`);
+  const p = px?.[d.cur];
+  const pln = p && d.amt > 0 ? d.amt * p : null;
+  const after = errors.length ? null : applyTx(balances, { type: 'wd', from: d.cur, fromAmt: d.amt });
+  return { ok: !errors.length, errors, pln, px: p ?? null, have, after };
+}
+
+/** Początek śledzenia konta (unix s): najwcześniejszy zapis (znacznik początku albo transakcja). */
+export const startOf = (tx) => (tx?.length ? Math.min(...tx.map((t) => t.at)) : null);
+
+/** Roczne oprocentowanie złotówek w trzecim wykresie (dzienna kapitalizacja, 365 dni). */
+export const PLN_RATE = 0.02;
+
+/**
+ * Trzy krzywe konta (D-078), dzień po dniu od początku śledzenia, w zł:
+ *  now  — wartość wszystkich walut po kursie z danego dnia (gdybym dziś przewalutował wszystko na złotówki),
+ *  hold — gdyby cały kapitał leżał w złotówkach (wpłaty i wypłaty wyceniane po kursie z dnia zdarzenia, przewalutowania neutralne),
+ *  save — jak hold, ale z odsetkami PLN_RATE rocznie, kapitalizowanymi codziennie.
+ * Salda na początku = dzisiejsze salda cofnięte o wszystkie zapisane transakcje. `fx` = state.fx_hist ({ days, px }).
+ */
+export function walletHistory(balances, tx, fx, rate = PLN_RATE) {
+  const days = fx?.days || [];
+  const start = startOf(tx);
+  if (!days.length || start == null) return null;
+  const filled = {};
+  const px = (c, i) => {
+    if (c === 'PLN') return 1;
+    if (!filled[c]) {
+      const a = [...(fx.px?.[c] || [])];
+      let last = null;
+      for (let k = 0; k < a.length; k++) { if (a[k] == null) a[k] = last; else last = a[k]; }
+      const first = a.find((x) => x != null);
+      for (let k = 0; k < a.length && a[k] == null; k++) a[k] = first ?? null;
+      filled[c] = a;
+    }
+    return filled[c][i];
+  };
+  const sorted = [...tx].sort((a, b) => a.at - b.at);
+  let bal = { ...balances };
+  for (const t of sorted) bal = applyTx(bal, t, -1);   // baza: konto sprzed wszystkich zapisów
+  let ib = days.findIndex((d) => d > start) - 1;
+  if (ib < 0) ib = days.findIndex((d) => d > start) === -1 ? days.length - 1 : 0;
+  const value = (b, i) => Object.entries(b).reduce((a, [c, x]) => a + (Number(x) || 0) * (px(c, i) || 0), 0);
+  const out = { ts: [], now: [], hold: [], save: [], start, flows: [] };
+  let k = 0;
+  while (k < sorted.length && sorted[k].at <= days[ib]) { bal = applyTx(bal, sorted[k]); k++; }
+  const v0 = value(bal, ib);
+  let hold = v0, save = v0;
+  const push = (i) => { out.ts.push(days[i] - 43200); out.now.push(value(bal, i)); out.hold.push(hold); out.save.push(save); };
+  push(ib);
+  for (let i = ib + 1; i < days.length; i++) {
+    let flow = 0;
+    while (k < sorted.length && sorted[k].at <= days[i]) {
+      const t = sorted[k++];
+      bal = applyTx(bal, t);
+      if (isDeposit(t)) flow += t.toAmt * (px(t.to, i) || 0);
+      else if (isWithdrawal(t)) flow -= t.fromAmt * (px(t.from, i) || 0);
+    }
+    const dt = Math.max(1, Math.round((days[i] - days[i - 1]) / 86400));
+    hold += flow;
+    save = save * (1 + rate / 365) ** dt + flow;
+    if (flow) out.flows.push([days[i] - 43200, flow]);
+    push(i);
+  }
+  return out;
+}
+
 
 /** Sprawdzenie wpłaty przed zapisem: błędy, wartość w zł po kursie z zamknięcia i salda przed → po. */
 export function checkDeposit(d, balances, px) {
@@ -218,8 +300,9 @@ export function checkTx(tx, balances, px) {
 const n2 = (x, d) => (x == null ? '' : Number(x).toFixed(d));
 export function walletCSV(tx) {
   const head = 'data;sprzedane;waluta;otrzymane;waluta;oplata;waluta_oplaty;kurs;kurs_rynkowy;koszt_zl';
-  const rows = [...(tx || [])].sort((a, b) => a.at - b.at).map((t) => {
+  const rows = [...(tx || [])].filter(isRecord).sort((a, b) => a.at - b.at).map((t) => {
     if (isDeposit(t)) return [fmtWarsaw(t.at), '', '', n2(t.toAmt, decimals(t.to)), t.to, '', '', '', '', ''].join(';');   // wpłata kapitału
+    if (isWithdrawal(t)) return [fmtWarsaw(t.at), n2(t.fromAmt, decimals(t.from)), t.from, '', '', '', '', '', '', ''].join(';');   // wypłata kapitału
     const rate = t.toAmt / t.fromAmt, mkt = t.mkt?.[t.from] && t.mkt?.[t.to] ? t.mkt[t.from] / t.mkt[t.to] : null;
     return [fmtWarsaw(t.at), n2(t.fromAmt, decimals(t.from)), t.from, n2(t.toAmt, decimals(t.to)), t.to, n2(t.fee || 0, 2), t.feeCur || t.from,
       n2(rate, 6), n2(mkt, 6), n2(t.costPln, 2)].join(';');
@@ -231,6 +314,7 @@ export function walletCSV(tx) {
 export function normWallet(w) {
   const balances = {};
   for (const [k, v] of Object.entries(w?.balances || {})) if (/^[A-Z]{3}$/.test(k) && Number.isFinite(Number(v))) balances[k] = Number(v);
-  const tx = (Array.isArray(w?.tx) ? w.tx : []).filter((t) => t && t.at && t.to && t.toAmt > 0 && (t.type === 'dep' || (t.from && t.fromAmt > 0)));
+  const tx = (Array.isArray(w?.tx) ? w.tx : []).filter((t) => t && t.at && (t.type === 'start'
+    || (t.type === 'dep' ? t.to && t.toAmt > 0 : t.type === 'wd' ? t.from && t.fromAmt > 0 : t.from && t.to && t.fromAmt > 0 && t.toAmt > 0)));
   return { balances, tx, updatedAt: w?.updatedAt || 0 };
 }

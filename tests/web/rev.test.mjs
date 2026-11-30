@@ -1,7 +1,7 @@
 // node --test tests/web/rev.test.mjs — logika zakładki REV (D-063, D-074: moje konto)
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { applyTx, candleDay, checkDeposit, checkTx, countdown, fmtRate, fmtWarsaw, inputValue, nextDecisionMs, normWallet, parseAmount, planConversions, verdictBadge, walletCSV, walletCurrencies, walletRows, warsawToUtc } from '../../web/js/revlogic.js';
+import { applyTx, candleDay, checkDeposit, checkTx, checkWithdrawal, walletHistory, countdown, fmtRate, fmtWarsaw, inputValue, nextDecisionMs, normWallet, parseAmount, planConversions, verdictBadge, walletCSV, walletCurrencies, walletRows, warsawToUtc } from '../../web/js/revlogic.js';
 
 const utc = (s) => Date.parse(s);
 
@@ -117,4 +117,42 @@ test('dodatkowy kapitał (D-077): wpłata zwiększa saldo, cofa się, przechodzi
   assert.equal(normWallet({ balances: {}, tx: [dep, { type: 'dep', to: 'CHF', toAmt: -1, at: 1 }] }).tx.length, 1);
   const csv = walletCSV([dep]).trim().split('\n');
   assert.ok(csv[1].includes(';100.00;CHF;'));
+});
+
+test('wypłata kapitału (D-078): zmniejsza saldo, nie więcej niż masz, CSV, naprawa zapisu', () => {
+  const wd = { id: 'w', at: 1795600000, type: 'wd', from: 'CHF', fromAmt: 40 };
+  assert.deepEqual(applyTx({ CHF: 100 }, wd), { CHF: 60 });
+  assert.deepEqual(applyTx({ CHF: 60 }, wd, -1), { CHF: 100 });
+  assert.ok(checkWithdrawal({ cur: 'CHF', amt: 40 }, { CHF: 100 }, sys.last_px).ok);
+  assert.ok(!checkWithdrawal({ cur: 'CHF', amt: 101 }, { CHF: 100 }, sys.last_px).ok);
+  assert.ok(!checkWithdrawal({ cur: 'CHF', amt: 0 }, { CHF: 100 }, sys.last_px).ok);
+  assert.ok(walletCSV([wd]).trim().split('\n')[1].includes(';40.00;CHF;'));
+  assert.equal(normWallet({ tx: [wd, { type: 'wd', from: 'CHF', fromAmt: 0, at: 1 }, { type: 'start', at: 5 }] }).tx.length, 2);
+  assert.equal(walletCSV([{ type: 'start', at: 5 }]).trim().split('\n').length, 1);   // znacznik początku nie jest zapisem
+});
+
+test('wykresy konta (D-078): wartość dziś, w złotówkach i z 2% dziennie', () => {
+  const D = 86400;
+  const t0 = 1800000000;   // dzień 0 (close_ts)
+  const days = [0, 1, 2, 3, 4].map((k) => t0 + k * D);
+  const fx = { days, px: { CHF: [4, 4, 5, 5, 6] } };
+  // start po zamknięciu dnia 0: 100 CHF + 50 zł; dzień 2: wpłata 10 CHF (po 5 = 50 zł); dzień 3: wypłata 20 zł; dzień 4: przewalutowanie 60 zł→10 CHF
+  const tx = [
+    { id: 's', at: t0 + 10, type: 'start' },
+    { id: 'd', at: days[2] - 100, type: 'dep', to: 'CHF', toAmt: 10 },
+    { id: 'w', at: days[3] - 100, type: 'wd', from: 'PLN', fromAmt: 20 },
+    { id: 'c', at: days[4] - 100, from: 'PLN', fromAmt: 60, to: 'CHF', toAmt: 10 },
+  ];
+  const bal = { CHF: 120, PLN: 30 };   // dziś: 100 CHF + 110 zł na starcie, +10 CHF wpłata, −20 zł wypłata, −60 zł → +10 CHF
+  const h = walletHistory(bal, tx, fx);
+  assert.equal(h.ts.length, 5);   // punkt bazowy (dzień 0) + 4 dni
+  assert.deepEqual(h.now.map((x) => Math.round(x)), [510, 510, 660, 640, 750]);
+  // hold: 510, 510, +50 (wpłata 10 CHF po 5), −20, przewalutowanie neutralne
+  assert.deepEqual(h.hold.map((x) => Math.round(x)), [510, 510, 560, 540, 540]);
+  // save: kapitalizacja 2%/365 dziennie od dnia 0
+  const r = 1 + 0.02 / 365;
+  assert.ok(Math.abs(h.save[1] - 510 * r) < 1e-9);
+  assert.ok(Math.abs(h.save[2] - (510 * r * r + 50)) < 1e-9);
+  assert.ok(Math.abs(h.save[4] - ((510 * r * r + 50) * r - 20) * r) < 1e-9 + 0.0);
+  assert.equal(walletHistory(bal, [], fx), null);   // bez początku śledzenia nie ma wykresu
 });
