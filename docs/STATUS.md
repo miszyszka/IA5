@@ -2,6 +2,10 @@
 
 Aktualizowany na koniec każdej sesji (zasada G5 w `CLAUDE.md`).
 
+## 2026-11-30 — strategia v2 EUR/USD 8/12/16 z kierunkiem z SMA D1, PYRAMID do 70 (D-080), CLAUDE.md 0.73
+
+- Zrobione: `strategies/examples/eurusd_3x_tp_trend_sma.py` (v1 🔴: brak przewagi, wynik zależał od trendu). Następne: liczenie na Macu po `git pull`.
+
 ## 2026-11-30 — strategia EUR/USD 12:00: mały TP + wyjście po czasie, PYRAMID do 30 (D-079), CLAUDE.md 0.72
 
 - Zrobione: `strategies/examples/eurusd_12_tp_czas.py`, `MAX_PYRAMID = 30`. Następne: Michał wkleja strategię do dashboardu i ocenia raport (wariant long + short dla tego samego TP i limitu czasu razem).

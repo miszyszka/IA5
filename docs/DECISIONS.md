@@ -5,6 +5,11 @@ Najnowsze na górze.
 
 ---
 
+### D-080 · 2026-11-30 · PYRAMID do 70 — strategia v2 „EUR/USD 8/12/16, mały TP w kierunku SMA D1”
+- **Decyzja:** `MAX_PYRAMID` 30 → 70; przykład `strategies/examples/eurusd_3x_tp_trend_sma.py`: wejścia 8:00/12:00/16:00 czasu polskiego, kierunek z nachylenia SMA 20/50/100/200 na D1, TP 10/20/30 pips, bez SL, zamknięcie po 120/240/480 świecach H1. Logika silnika bez zmian.
+- **Powód:** życzenie Michała — 3 wejścia dziennie przy trzymaniu do ~4 tygodni to do ~60 pozycji naraz.
+- **Odrzucone:** krótsze trzymanie zamiast większego limitu (zmienia regułę Michała).
+
 ### D-079 · 2026-11-30 · PYRAMID do 30 — strategia „EUR/USD codziennie 12:00, mały TP, wyjście po czasie”
 - **Decyzja:** `MAX_PYRAMID` 10 → 30 (`runner/ia5/sandbox.py`); logika silnika bez zmian (`no_overlap` obsługuje dowolne k), więc `ENGINE_VERSION` bez zmian. Nowy przykład `strategies/examples/eurusd_12_tp_czas.py`: codziennie 12:00 czasu polskiego long i short na EUR/USD, TP 5–50 pips, bez SL cenowego, zamknięcie po 120/240/480 świecach H1, `SIZING = [0.4]` (≈ 0,01 lota), `PYRAMID = 25`.
 - **Powód:** życzenie Michała (2026-11-30) — nowa pozycja codziennie przy trzymaniu do ~miesiąca to ~20 pozycji naraz w parze; limit 10 pomijałby połowę dni.
