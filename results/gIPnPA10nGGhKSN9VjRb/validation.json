@@ -1,0 +1,572 @@
+{
+ "best_variant_id": 13,
+ "best_exit": "po 120 świecach",
+ "best_params": {
+  "rsi_level": 25
+ },
+ "oos_trades": 22,
+ "oos_mean_pips": -35.752712,
+ "oos_mean_r": -2.332605,
+ "is_mean_r": 0.97206,
+ "pinned_variant": false,
+ "rank_is": 1,
+ "benchmark": {
+  "sims": 1000,
+  "actual_mean_pips": -0.762179,
+  "percentile": 46.1,
+  "p5": -22.931327,
+  "p50": 0.55635,
+  "p95": 24.061077
+ },
+ "dsr": {
+  "dsr": 0.092711,
+  "sharpe": 0.152605,
+  "sharpe0": 0.332762,
+  "trials": 466,
+  "trades": 56,
+  "skew": -0.070182,
+  "kurtosis": 2.244532
+ },
+ "pbo": {
+  "pbo": 0.701787,
+  "variants": 466,
+  "combinations": 12870,
+  "blocks": 16,
+  "logit_median": -1.973106
+ },
+ "walk_forward": {
+  "windows": [
+   {
+    "from": 1757117520,
+    "to": 1770007680,
+    "variant_id": 13,
+    "train_r": 0.955563,
+    "test_trades": 15,
+    "test_r": 2.415988,
+    "test_pips": 50.640194
+   },
+   {
+    "from": 1770007680,
+    "to": 1782897840,
+    "variant_id": 13,
+    "train_r": 1.442371,
+    "test_trades": 12,
+    "test_r": -0.878536,
+    "test_pips": -19.896185
+   },
+   {
+    "from": 1782897840,
+    "to": 1795788001,
+    "variant_id": 13,
+    "train_r": 0.953759,
+    "test_trades": 21,
+    "test_r": -2.440297,
+    "test_pips": -37.421913
+   }
+  ],
+  "trades": 48,
+  "mean_r": -0.532268,
+  "mean_pips": -5.521069
+ },
+ "bootstrap": {
+  "all": {
+   "low": -28.45101,
+   "high": 25.436604,
+   "n": 78
+  },
+  "oos": {
+   "low": -97.332308,
+   "high": 16.290282,
+   "n": 22
+  }
+ },
+ "spread": {
+  "x1": -0.762177,
+  "x1_5": -1.607049,
+  "x2": -2.451921
+ },
+ "swap": {
+  "nights_mean": 7.025641,
+  "nights_total": 548.0,
+  "overnight_pct": 100.0,
+  "x0_5": -4.274998,
+  "x1": -7.787819
+ },
+ "ambiguous_pct": 0.0,
+ "equity": {
+  "5.0": {
+   "final": 10017.348609,
+   "return_pct": 0.173486,
+   "cagr_pct": 0.088689,
+   "max_dd_pct": -12.384701,
+   "max_dd_mae_pct": -15.41578,
+   "calmar": 0.007161,
+   "sharpe": 0.048416,
+   "sortino": 0.022773,
+   "longest_underwater_days": 234.958333,
+   "taken": 78,
+   "skipped_margin": 0,
+   "skipped_ccy": 0,
+   "skipped_brake": 0,
+   "capped": 0
+  },
+  "10.0": {
+   "final": 9801.680175,
+   "return_pct": -1.983198,
+   "cagr_pct": -1.01924,
+   "max_dd_pct": -23.588481,
+   "max_dd_mae_pct": -30.096062,
+   "calmar": -0.043209,
+   "sharpe": 0.039165,
+   "sortino": 0.018342,
+   "longest_underwater_days": 323.0,
+   "taken": 78,
+   "skipped_margin": 0,
+   "skipped_ccy": 0,
+   "skipped_brake": 0,
+   "capped": 0
+  },
+  "15.0": {
+   "final": 9366.100518,
+   "return_pct": -6.338995,
+   "cagr_pct": -3.293832,
+   "max_dd_pct": -33.933222,
+   "max_dd_mae_pct": -44.005111,
+   "calmar": -0.097068,
+   "sharpe": 0.030161,
+   "sortino": 0.014064,
+   "longest_underwater_days": 323.0,
+   "taken": 78,
+   "skipped_margin": 0,
+   "skipped_ccy": 0,
+   "skipped_brake": 0,
+   "capped": 0
+  },
+  "20.0": {
+   "final": 8736.051109,
+   "return_pct": -12.639489,
+   "cagr_pct": -6.677469,
+   "max_dd_pct": -43.335956,
+   "max_dd_mae_pct": -57.107459,
+   "calmar": -0.154086,
+   "sharpe": 0.02138,
+   "sortino": 0.009926,
+   "longest_underwater_days": 323.0,
+   "taken": 78,
+   "skipped_margin": 0,
+   "skipped_ccy": 0,
+   "skipped_brake": 0,
+   "capped": 0
+  },
+  "30.0": {
+   "final": 7897.812072,
+   "return_pct": -21.021879,
+   "cagr_pct": -11.369875,
+   "max_dd_pct": -58.100087,
+   "max_dd_mae_pct": -65.56567,
+   "calmar": -0.195695,
+   "sharpe": 0.080929,
+   "sortino": 0.035397,
+   "longest_underwater_days": 234.958333,
+   "taken": 73,
+   "skipped_margin": 5,
+   "skipped_ccy": 0,
+   "skipped_brake": 0,
+   "capped": 0
+  }
+ },
+ "rules": {
+  "sizing_mode": "margin",
+  "vol_target": null,
+  "max_ccy": null,
+  "brake": null
+ },
+ "verdict": {
+  "color": "red",
+  "note": "brak przewagi",
+  "checks": [
+   {
+    "test": "expectancy netto OOS > 0",
+    "ok": false,
+    "value": -35.752712
+   },
+   {
+    "test": "percentyl benchmarku ≥ 95",
+    "ok": false,
+    "value": 46.1
+   },
+   {
+    "test": "PBO < 0,3",
+    "ok": false,
+    "value": 0.701787
+   },
+   {
+    "test": "DSR ≥ 0,95",
+    "ok": false,
+    "value": 0.092711
+   },
+   {
+    "test": "dodatni przy spreadzie ×1,5",
+    "ok": false,
+    "value": -1.607049
+   }
+  ]
+ },
+ "correlation": {
+  "min_weeks": 26,
+  "others": [
+   {
+    "id": "100m48OCHrKOBBln7aHa",
+    "name": "zasięg wybicie",
+    "frozen": false,
+    "variant": 2,
+    "corr": 0.08,
+    "weeks": 102
+   },
+   {
+    "id": "2W3eWBPjoorOBt24EX23",
+    "name": "RSI 3",
+    "frozen": false,
+    "variant": 13,
+    "corr": 0.924,
+    "weeks": 99
+   },
+   {
+    "id": "3rHGP7Mun8YI8U2J2OxE",
+    "name": "5 X EMA",
+    "frozen": false,
+    "variant": 229,
+    "corr": -0.081,
+    "weeks": 99
+   },
+   {
+    "id": "3zFstW5UcXQ6sndsnYQA",
+    "name": "D2",
+    "frozen": false,
+    "variant": 0,
+    "corr": 0.202,
+    "weeks": 99
+   },
+   {
+    "id": "4tnm7GF0IMeRNDuIabi7",
+    "name": "RSI 2",
+    "frozen": true,
+    "variant": 12,
+    "corr": 0.122,
+    "weeks": 102
+   },
+   {
+    "id": "5p5m9UJoTpvtT9Je54VF",
+    "name": "daily",
+    "frozen": false,
+    "variant": 13,
+    "corr": 1.0,
+    "weeks": 102
+   },
+   {
+    "id": "6wzKUigQvRVkWOImnKtK",
+    "name": "D4",
+    "frozen": true,
+    "variant": 0,
+    "corr": 0.003,
+    "weeks": 102
+   },
+   {
+    "id": "7V4brQfDOVLvr8QEYMcX",
+    "name": "clean average",
+    "frozen": false,
+    "variant": 705,
+    "corr": 0.116,
+    "weeks": 69
+   },
+   {
+    "id": "98Q3l90UJbnqpjMRdCMb",
+    "name": "z szerokiego przeszukania H1",
+    "frozen": false,
+    "variant": 4,
+    "corr": 0.064,
+    "weeks": 102
+   },
+   {
+    "id": "DaIZwlcCaYfGs0ZmDI7l",
+    "name": "D1",
+    "frozen": false,
+    "variant": 112,
+    "corr": 0.165,
+    "weeks": 100
+   },
+   {
+    "id": "ED4hNQCGi0Rg4gK6jyg6",
+    "name": "RSI D1",
+    "frozen": false,
+    "variant": 35,
+    "corr": 0.123,
+    "weeks": 94
+   },
+   {
+    "id": "Ew9wJBhihQZ0JSXfD1np",
+    "name": "codzienna",
+    "frozen": false,
+    "variant": 16,
+    "corr": -0.025,
+    "weeks": 102
+   },
+   {
+    "id": "F9typrD0IjnaDLeDqEnu",
+    "name": "daily",
+    "frozen": false,
+    "variant": 34,
+    "corr": -0.039,
+    "weeks": 102
+   },
+   {
+    "id": "FaC8c8947CS977MriiYh",
+    "name": "simple",
+    "frozen": false,
+    "variant": 149,
+    "corr": 0.153,
+    "weeks": 97
+   },
+   {
+    "id": "GMdgF9FKlAtMzjKEZXYk",
+    "name": "Strategia 5",
+    "frozen": false,
+    "variant": 11,
+    "corr": -0.162,
+    "weeks": 98
+   },
+   {
+    "id": "HCqK5n7ki7Z0XjpggXpQ",
+    "name": "Pivot",
+    "frozen": false,
+    "variant": 4,
+    "corr": -0.014,
+    "weeks": 99
+   },
+   {
+    "id": "KitxeCBn7ZWKho2zYmoW",
+    "name": "D5",
+    "frozen": false,
+    "variant": 5,
+    "corr": -0.135,
+    "weeks": 100
+   },
+   {
+    "id": "NrcZrD4fykbUX5eodAL5",
+    "name": "Powrót v2 jedna para",
+    "frozen": false,
+    "variant": 0,
+    "corr": -0.055,
+    "weeks": 100
+   },
+   {
+    "id": "RZCwW9uvlicidWNRsCJG",
+    "name": "RSI jedna para",
+    "frozen": false,
+    "variant": 0,
+    "corr": 0.123,
+    "weeks": 100
+   },
+   {
+    "id": "SFf1uGSBdtjFsbtH5Ycc",
+    "name": "d1",
+    "frozen": false,
+    "variant": 943,
+    "corr": 0.124,
+    "weeks": 99
+   },
+   {
+    "id": "SZKSe6WEE5Gc1gjGRAxJ",
+    "name": "daily",
+    "frozen": false,
+    "variant": 17,
+    "corr": 0.064,
+    "weeks": 99
+   },
+   {
+    "id": "Tcb2A4lLlCETYqwuN13l",
+    "name": "12:00",
+    "frozen": false,
+    "variant": 13,
+    "corr": 0.128,
+    "weeks": 102
+   },
+   {
+    "id": "YDcZPsJ371jeFuIZjE43",
+    "name": "simple",
+    "frozen": false,
+    "variant": 0,
+    "corr": 0.144,
+    "weeks": 99
+   },
+   {
+    "id": "YSSalALB5AQehpnf94Be",
+    "name": "H4",
+    "frozen": false,
+    "variant": 705,
+    "corr": 0.116,
+    "weeks": 69
+   },
+   {
+    "id": "c1NcRLKwkR5F1TfYbqsq",
+    "name": "4H",
+    "frozen": false,
+    "variant": 5,
+    "corr": -0.057,
+    "weeks": 99
+   },
+   {
+    "id": "cC40yi3w3Gl2xNncHWC5",
+    "name": "3 Candles",
+    "frozen": false,
+    "variant": 7,
+    "corr": 0.038,
+    "weeks": 99
+   },
+   {
+    "id": "cFku7f9m1TzM6b128riD",
+    "name": "Alma v1",
+    "frozen": false,
+    "variant": 246,
+    "corr": -0.001,
+    "weeks": 99
+   },
+   {
+    "id": "e3JSrwBpB99xHMUJrPsP",
+    "name": "nowa",
+    "frozen": false,
+    "variant": 55,
+    "corr": 0.028,
+    "weeks": 102
+   },
+   {
+    "id": "fAXZmUdxSndxMzAqywzK",
+    "name": "z szerokiego przeszukania",
+    "frozen": false,
+    "variant": 5,
+    "corr": -0.213,
+    "weeks": 100
+   },
+   {
+    "id": "gS5vAwpoki9NADRyaaVe",
+    "name": "D3",
+    "frozen": false,
+    "variant": 0,
+    "corr": 0.166,
+    "weeks": 100
+   },
+   {
+    "id": "hRzWYLPPe1SUUe3IJGQ4",
+    "name": "Alma v.1",
+    "frozen": false,
+    "variant": 479,
+    "corr": -0.031,
+    "weeks": 101
+   },
+   {
+    "id": "he4qSTthOfv5exMNgmcs",
+    "name": "codzienna",
+    "frozen": false,
+    "variant": 16,
+    "corr": -0.025,
+    "weeks": 102
+   },
+   {
+    "id": "i9UEKiJDiXs4fQubz8Pj",
+    "name": "Simple v2",
+    "frozen": false,
+    "variant": 945,
+    "corr": 0.385,
+    "weeks": 98
+   },
+   {
+    "id": "mB57hHQjIFNWzdEnNGUK",
+    "name": "Gigant",
+    "frozen": false,
+    "variant": 0,
+    "corr": 0.056,
+    "weeks": 98
+   },
+   {
+    "id": "mdfhNPnTFUGogdHTkckR",
+    "name": "CRT v2",
+    "frozen": false,
+    "variant": 31,
+    "corr": 0.219,
+    "weeks": 98
+   },
+   {
+    "id": "oLB2PkCA8JZVtoZH5GJy",
+    "name": "z szerokiego przeszukania",
+    "frozen": false,
+    "variant": 5,
+    "corr": -0.213,
+    "weeks": 100
+   },
+   {
+    "id": "pZCo0WfE405kasPagOcz",
+    "name": "Alma v.1",
+    "frozen": false,
+    "variant": 13,
+    "corr": 1.0,
+    "weeks": 100
+   },
+   {
+    "id": "rsIKBhxgTGLuifEfiXwy",
+    "name": "Combined 1",
+    "frozen": false,
+    "variant": 0,
+    "corr": 0.153,
+    "weeks": 98
+   },
+   {
+    "id": "rw28o7Q3tq6AssepIzis",
+    "name": "Strategia 6",
+    "frozen": false,
+    "variant": 2,
+    "corr": 0.106,
+    "weeks": 98
+   },
+   {
+    "id": "vUEk86p1XCUADJSGaY7w",
+    "name": "RSI w wyraźnym trendzie",
+    "frozen": false,
+    "variant": 0,
+    "corr": 0.114,
+    "weeks": 98
+   },
+   {
+    "id": "vbvsZQo9ot2nn62HFHfu",
+    "name": "power of 3",
+    "frozen": false,
+    "variant": 5,
+    "corr": -0.057,
+    "weeks": 99
+   },
+   {
+    "id": "wSKI1vQ0WgIVXq2m53BL",
+    "name": "Powrót",
+    "frozen": true,
+    "variant": 2,
+    "corr": -0.008,
+    "weeks": 102
+   },
+   {
+    "id": "yNiRuui7kP8m0aR1aV3K",
+    "name": "D4 v2",
+    "frozen": false,
+    "variant": 1,
+    "corr": 0.03,
+    "weeks": 100
+   },
+   {
+    "id": "zW7WPoc4gYMDv1SSKYMt",
+    "name": "RSI - Dzienne v.1",
+    "frozen": false,
+    "variant": 1,
+    "corr": -0.063,
+    "weeks": 99
+   }
+  ]
+ }
+}
