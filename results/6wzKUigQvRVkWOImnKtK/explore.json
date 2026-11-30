@@ -1,0 +1,26 @@
+{
+ "version": "1",
+ "timeframe": "D1",
+ "units": 12,
+ "trials": 12,
+ "mutations": [
+  "adx_silny",
+  "adx_slaby",
+  "cofniecie20",
+  "odwrocony",
+  "oryginal",
+  "przeciw200",
+  "trend200",
+  "trend50",
+  "tylko_short",
+  "wybicie20",
+  "zmiennosc_niska",
+  "zmiennosc_wysoka"
+ ],
+ "interrupted": null,
+ "reference": null,
+ "candidates": [],
+ "is_table": [],
+ "summary": "Mac sprawdził 12 odmian (12 rodzajów). Żadna odmiana nie była stabilnie dodatnia w obu połowach IS — nic do otwarcia na OOS.",
+ "seconds": 2.2
+}

@@ -1,38 +1,6 @@
 {
  "strategies": [
   {
-   "id": "F9typrD0IjnaDLeDqEnu",
-   "name": "daily",
-   "run_id": "20261130-174507",
-   "created": 1796060707,
-   "verdict": "red",
-   "verdict_note": "brak przewagi",
-   "n_variants": 36,
-   "hypothesis": "Wersja 2 strategii „12:00 mały TP”. Raport v1 pokazał, że wynik zależał tylko od kierunku trendu (2025 long zarabiał,\n2026 short). Dlatego kierunek bierzemy z trendu dziennego: SMA(n) z zamknięć dziennych rośnie (dziś > 5 dni temu) → tylko long,\nmaleje → tylko short. Wejścia codziennie o 8:00, 12:00 i 16:00 czasu polskiego na EUR/USD (3× więcej transakcji), mały TP\nw pipsach, bez stopu cenowego, zamknięcie po cenie rynkowej po 1 / 2 / 4 tygodniach. Mały cel w kierunku trendu powinien\nosiągać się częściej, a pozycje zamykane po czasie tracić mniej niż w v1.",
-   "pairs": [
-    "AUDUSD",
-    "EURGBP",
-    "EURJPY",
-    "EURUSD",
-    "GBPUSD",
-    "USDCAD",
-    "USDCHF",
-    "USDJPY"
-   ],
-   "data_from": 1730073600,
-   "data_to": 1796054400,
-   "source": "yahoo",
-   "engine_version": "0.15.0",
-   "best_exit": "poziomy TP/SL ze strategii, max 240",
-   "is_mean_r": -0.037904,
-   "oos_mean_r": -1.781734,
-   "oos_mean_pips": -9.324718,
-   "oos_trades": 303,
-   "demo": false,
-   "timeframe": "H1",
-   "d1_background": true
-  },
-  {
    "id": "wSKI1vQ0WgIVXq2m53BL",
    "name": "Powrót",
    "run_id": "20261130-174410",
