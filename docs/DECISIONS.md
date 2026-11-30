@@ -5,6 +5,11 @@ Najnowsze na górze.
 
 ---
 
+### D-079 · 2026-11-30 · PYRAMID do 30 — strategia „EUR/USD codziennie 12:00, mały TP, wyjście po czasie”
+- **Decyzja:** `MAX_PYRAMID` 10 → 30 (`runner/ia5/sandbox.py`); logika silnika bez zmian (`no_overlap` obsługuje dowolne k), więc `ENGINE_VERSION` bez zmian. Nowy przykład `strategies/examples/eurusd_12_tp_czas.py`: codziennie 12:00 czasu polskiego long i short na EUR/USD, TP 5–50 pips, bez SL cenowego, zamknięcie po 120/240/480 świecach H1, `SIZING = [0.4]` (≈ 0,01 lota), `PYRAMID = 25`.
+- **Powód:** życzenie Michała (2026-11-30) — nowa pozycja codziennie przy trzymaniu do ~miesiąca to ~20 pozycji naraz w parze; limit 10 pomijałby połowę dni.
+- **Odrzucone:** 5 wariantów „dzień tygodnia” (mieści się w PYRAMID 10, ale 60 wariantów i ręczne sumowanie); limit czasu > 480 świec (zmiana B7/silnika — 480 H1 ≈ 4 tygodnie handlu wystarcza).
+
 ### D-078 · 2026-11-30 · REV: wypłata kapitału i trzy wykresy wartości konta
 - **Decyzja:** (1) wypłata kapitału jako `tx` `{type: "wd", from, fromAmt}`, znacznik początku wykresów jako `{type: "start", at}` — bez zmiany reguł Firestore. (2) `rev/state.json` dostaje `fx_hist` (dzienne kursy do PLN, ~800 dni, ta sama warstwa czyszczenia co wycena systemu); wykresy liczy przeglądarka. (3) Trzy krzywe: wartość walut po kursie dnia; kapitał trzymany w PLN (wpłaty/wypłaty po kursie dnia zdarzenia, przewalutowania neutralne, opłaty pominięte); PLN z 2% rocznie, kapitalizacja dzienna `(1+0,02/365)` za każdy dzień kalendarzowy.
 - **Powód:** Michał: wykres „co by było, gdybym dziś przewalutował na złotówki”, „gdybym trzymał wszystko w złotówkach”, „gdyby złotówki zarabiały 2% dziennie kapitalizowane”, plus wypłata kapitału.

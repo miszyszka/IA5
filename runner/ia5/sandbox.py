@@ -27,7 +27,7 @@ WARMUP = 300
 MIN_WEIGHT, MAX_WEIGHT = 0.1, 10.0   # D-034: |sygnał| = waga pozycji
 TIMEFRAMES = ("H1", "D1", "W1")      # D-058: interwał strategii; D1 = świece dzienne Yahoo (cała historia); W1 = tygodniowe z D1 (D-075)
 H = 3600
-MAX_PYRAMID = 10
+MAX_PYRAMID = 30
 W_MAX = 480   # D-035: do 20 dni handlu — strategie trendowe trzymają pozycje tygodniami
 
 
