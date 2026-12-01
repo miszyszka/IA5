@@ -19,9 +19,9 @@
   "sims": 1000,
   "actual_mean_pips": 635.337036,
   "percentile": 100.0,
-  "p5": -126.980365,
-  "p50": 49.44378,
-  "p95": 232.916791
+  "p5": -131.378546,
+  "p50": 44.158966,
+  "p95": 232.129196
  },
  "dsr": {
   "dsr": 1.0,
@@ -211,6 +211,14 @@
     "weeks": 69
    },
    {
+    "id": "98Q3l90UJbnqpjMRdCMb",
+    "name": "z szerokiego przeszukania H1",
+    "frozen": false,
+    "variant": 4,
+    "corr": 0.051,
+    "weeks": 108
+   },
+   {
     "id": "DaIZwlcCaYfGs0ZmDI7l",
     "name": "D1",
     "frozen": false,
@@ -371,6 +379,14 @@
     "weeks": 487
    },
    {
+    "id": "gIPnPA10nGGhKSN9VjRb",
+    "name": "2",
+    "frozen": false,
+    "variant": 13,
+    "corr": 0.003,
+    "weeks": 102
+   },
+   {
     "id": "gS5vAwpoki9NADRyaaVe",
     "name": "D3",
     "frozen": false,
@@ -417,6 +433,14 @@
     "variant": 31,
     "corr": -0.091,
     "weeks": 103
+   },
+   {
+    "id": "oLB2PkCA8JZVtoZH5GJy",
+    "name": "z szerokiego przeszukania",
+    "frozen": true,
+    "variant": 5,
+    "corr": -0.001,
+    "weeks": 487
    },
    {
     "id": "pZCo0WfE405kasPagOcz",

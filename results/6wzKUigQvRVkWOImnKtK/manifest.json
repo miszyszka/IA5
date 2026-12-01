@@ -1,13 +1,13 @@
 {
  "id": "6wzKUigQvRVkWOImnKtK",
  "name": "D4",
- "run_id": "20261130-210152",
+ "run_id": "20261201-051341",
  "engine_version": "0.15.0",
  "code_hash": "eacbc8e0c92d8c83",
- "data_hash": "45a42787bd6103ca",
+ "data_hash": "0ab8702f09c17b95",
  "oos_views": {
   "strategy_versions": 1,
-  "window_codes": 8,
+  "window_codes": 10,
   "window_explore": 15
  },
  "data_source": "yahoo",
@@ -33,7 +33,7 @@
  ],
  "n_variants": 1,
  "n_exits": 1,
- "oos_cutoff": 1558461600,
+ "oos_cutoff": 1558656000,
  "sizing": [
   1.0
  ],
@@ -49,7 +49,7 @@
  "pair_rank": null,
  "hours": "D1: open dnia",
  "data_from": 846633600,
- "data_to": 1795737600,
+ "data_to": 1795996800,
  "data_clean": {
   "AUDUSD": {
    "version": "2",
@@ -84,7 +84,7 @@
    "filled": 0,
    "gaps": 3,
    "gap_hours": 20,
-   "rejected": 130,
+   "rejected": 131,
    "closed_hours": 0
   },
   "GBPUSD": {
@@ -93,7 +93,7 @@
    "filled": 0,
    "gaps": 1,
    "gap_hours": 3,
-   "rejected": 105,
+   "rejected": 106,
    "closed_hours": 0
   },
   "USDCAD": {
@@ -111,7 +111,7 @@
    "filled": 0,
    "gaps": 0,
    "gap_hours": 0,
-   "rejected": 105,
+   "rejected": 106,
    "closed_hours": 0
   },
   "USDJPY": {
@@ -134,8 +134,8 @@
  },
  "hypothesis": "Kurs, który spadł o co najmniej 5% poniżej swojej średniej z ok. 3 lat (756 dni handlu), wraca w jej stronę:\nparytet siły nabywczej, bilanse handlowe i polityka banków centralnych działają wolno, ale w skali lat ciągną kurs\nz powrotem. Tylko long (cena ≥ 5% poniżej średniej). Jedno wejście na tydzień (co najmniej 5 dni handlu od poprzedniego\nw tej parze), zawsze ta sama wielkość. Zamknięcie tylko na powrocie do średniej, bez stop lossa i bez limitu czasu.\nLiczone tylko od 2016-11-11 (ostatnie 10 lat); średnia 3-letnia korzysta z wcześniejszych danych.\nHipoteza zapisana PRZED liczeniem.",
  "trades_rows": 160,
- "created": 1796072512,
- "seconds": 21.5,
+ "created": 1796102021,
+ "seconds": 1056.7,
  "verdict": "green",
  "frozen_at": 1796060488,
  "frozen_variant": 0
