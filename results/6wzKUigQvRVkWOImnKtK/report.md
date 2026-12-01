@@ -1,6 +1,6 @@
 # Raport strategii: D4
 
-Run `20261201-051341` · silnik 0.15.0 · kod `eacbc8e0c92d8c83` · dane `0ab8702f09c17b95`
+Run `20261201-111646` · silnik 0.15.0 · kod `eacbc8e0c92d8c83` · dane `68c7d1f447671a36`
 
 ## Werdykt: 🟢 ZIELONY — wszystkie testy zaliczone
 
@@ -269,7 +269,7 @@ Pozycje otwarte mają w tabeli poniżej status OTWARTA; ich wynik jest niezreali
 
 ## Walidacja
 
-- **Benchmark losowych wejść** (1000 losowań, te same pary, kierunki i wyjście): wynik 635.34 pips/transakcję, percentyl **100.0** (losowe: 5%=-131.38, mediana=44.16, 95%=232.13).
+- **Benchmark losowych wejść** (1000 losowań, te same pary, kierunki i wyjście): wynik 635.34 pips/transakcję, percentyl **100.0** (losowe: 5%=-131.77, mediana=43.95, 95%=231.91).
 
 - **Deflated Sharpe Ratio**: 1.000 (Sharpe na transakcję 2.959, próg przy 1 próbach 0.000).
 
