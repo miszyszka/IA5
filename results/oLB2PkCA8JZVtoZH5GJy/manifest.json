@@ -1,10 +1,10 @@
 {
  "id": "oLB2PkCA8JZVtoZH5GJy",
  "name": "z szerokiego przeszukania",
- "run_id": "20261130-214542",
+ "run_id": "20261201-054043",
  "engine_version": "0.15.0",
  "code_hash": "0e48d96b398f1927",
- "data_hash": "45a42787bd6103ca",
+ "data_hash": "0ab8702f09c17b95",
  "oos_views": {
   "strategy_versions": 1,
   "window_codes": 10,
@@ -50,7 +50,7 @@
  ],
  "n_variants": 6,
  "n_exits": 1,
- "oos_cutoff": 1558461600,
+ "oos_cutoff": 1558656000,
  "sizing": [
   2.0,
   5.0,
@@ -68,7 +68,7 @@
  "pair_rank": null,
  "hours": "D1: open dnia",
  "data_from": 846633600,
- "data_to": 1795737600,
+ "data_to": 1795996800,
  "data_clean": {
   "AUDUSD": {
    "version": "2",
@@ -103,7 +103,7 @@
    "filled": 0,
    "gaps": 3,
    "gap_hours": 20,
-   "rejected": 130,
+   "rejected": 131,
    "closed_hours": 0
   },
   "GBPUSD": {
@@ -112,7 +112,7 @@
    "filled": 0,
    "gaps": 1,
    "gap_hours": 3,
-   "rejected": 105,
+   "rejected": 106,
    "closed_hours": 0
   },
   "USDCAD": {
@@ -130,7 +130,7 @@
    "filled": 0,
    "gaps": 0,
    "gap_hours": 0,
-   "rejected": 105,
+   "rejected": 106,
    "closed_hours": 0
   },
   "USDJPY": {
@@ -153,8 +153,8 @@
  },
  "hypothesis": "Z szerokiego przeszukania (230 tys. reguł D1, ocena na miesięcznych wynikach portfela, przebiegi zerowe,\nresearch/szukanie_d1/). Waluta silna od 2–12 miesięcy, która chwilowo mocno spadła poniżej swojej krótkiej średniej, częściej\nwraca do średniej, niż spada dalej — i lustrzanie dla słabej waluty, która chwilowo wzrosła. Płatnik: krótkie ruchy przeciw\ntrendowi to głównie realizacja zysków i zamykanie pozycji; duzi gracze trzymający trend dokupują na cofnięciu.\nWyjście: cel = średnia z dnia sygnału (powrót do średniej), bez stopu cenowego, najwyżej 20 dni handlu.\nTrend 20-dniowy w przeszukaniu NIE działał — tylko 60–250 dni. Wersje = środek płaskowyżu, wybrane przed testem 2022–2026.",
  "trades_rows": 3503,
- "created": 1796075142,
- "seconds": 37.1,
+ "created": 1796103643,
+ "seconds": 595.3,
  "verdict": "green",
  "frozen_at": 1796073422,
  "frozen_variant": 5
