@@ -1,116 +1,116 @@
 {
  "files": {
   "candles_stk/AAPL.parquet": {
-   "bars": 11588,
+   "bars": 11589,
    "first_day": "1980-12-12",
    "from": 345445200,
-   "hash": "b284862cc872af1c",
-   "last_day": "2026-11-27",
-   "to": 1795789800
+   "hash": "b12fc2b59d12fb3e",
+   "last_day": "2026-11-30",
+   "to": 1796049000
   },
   "candles_stk/AMZN.parquet": {
-   "bars": 7436,
+   "bars": 7437,
    "first_day": "1997-05-15",
    "from": 863668800,
-   "hash": "c866faaccd4a2079",
-   "last_day": "2026-11-27",
-   "to": 1795789800
+   "hash": "994e249558916903",
+   "last_day": "2026-11-30",
+   "to": 1796049000
   },
   "candles_stk/CVX.parquet": {
-   "bars": 14354,
+   "bars": 14355,
    "first_day": "1970-01-02",
    "from": 104400,
-   "hash": "868faa36c29bdff7",
-   "last_day": "2026-11-27",
-   "to": 1795789800
+   "hash": "c06db8f637bfa54a",
+   "last_day": "2026-11-30",
+   "to": 1796049000
   },
   "candles_stk/GOOGL.parquet": {
-   "bars": 5610,
+   "bars": 5611,
    "first_day": "2004-08-19",
    "from": 1092888000,
-   "hash": "e9e91b0d505a302a",
-   "last_day": "2026-11-27",
-   "to": 1795789800
+   "hash": "55953fd19be31b13",
+   "last_day": "2026-11-30",
+   "to": 1796049000
   },
   "candles_stk/JNJ.parquet": {
-   "bars": 14354,
+   "bars": 14355,
    "first_day": "1970-01-02",
    "from": 104400,
-   "hash": "3b0c182bd3eccf96",
-   "last_day": "2026-11-27",
-   "to": 1795789800
+   "hash": "41da03db87cb624a",
+   "last_day": "2026-11-30",
+   "to": 1796049000
   },
   "candles_stk/JPM.parquet": {
-   "bars": 11776,
+   "bars": 11777,
    "first_day": "1980-03-17",
    "from": 322117200,
-   "hash": "7379802346e0e299",
-   "last_day": "2026-11-27",
-   "to": 1795789800
+   "hash": "b40dc8061e7be109",
+   "last_day": "2026-11-30",
+   "to": 1796049000
   },
   "candles_stk/MMM.parquet": {
-   "bars": 14354,
+   "bars": 14355,
    "first_day": "1970-01-02",
    "from": 104400,
-   "hash": "c4df68a3e557d7b2",
-   "last_day": "2026-11-27",
-   "to": 1795789800
+   "hash": "f7c82f6815b3a548",
+   "last_day": "2026-11-30",
+   "to": 1796049000
   },
   "candles_stk/MO.parquet": {
-   "bars": 14354,
+   "bars": 14355,
    "first_day": "1970-01-02",
    "from": 104400,
-   "hash": "b2c36228e7cde175",
-   "last_day": "2026-11-27",
-   "to": 1795789800
+   "hash": "12189df11e80db41",
+   "last_day": "2026-11-30",
+   "to": 1796049000
   },
   "candles_stk/MSFT.parquet": {
-   "bars": 10262,
+   "bars": 10263,
    "first_day": "1986-03-13",
    "from": 511074000,
-   "hash": "e0e1f3c6f2c91286",
-   "last_day": "2026-11-27",
-   "to": 1795789800
+   "hash": "35e6a9d2a51055bf",
+   "last_day": "2026-11-30",
+   "to": 1796049000
   },
   "candles_stk/MU.parquet": {
-   "bars": 10711,
+   "bars": 10712,
    "first_day": "1984-06-01",
    "from": 454910400,
-   "hash": "45f4d7ce85055ccd",
-   "last_day": "2026-11-27",
-   "to": 1795789800
+   "hash": "4c6cb03a794c1f0f",
+   "last_day": "2026-11-30",
+   "to": 1796049000
   },
   "candles_stk/NVDA.parquet": {
-   "bars": 7012,
+   "bars": 7013,
    "first_day": "1999-01-22",
    "from": 916981200,
-   "hash": "f0fea1f46c4e7b45",
-   "last_day": "2026-11-27",
-   "to": 1795789800
+   "hash": "9ed7e3e139404695",
+   "last_day": "2026-11-30",
+   "to": 1796049000
   },
   "candles_stk/O.parquet": {
-   "bars": 8087,
+   "bars": 8088,
    "first_day": "1994-10-18",
    "from": 782452800,
-   "hash": "bc01e7d5113a4c8b",
-   "last_day": "2026-11-27",
-   "to": 1795789800
+   "hash": "593a1f5a9406176b",
+   "last_day": "2026-11-30",
+   "to": 1796049000
   },
   "candles_stk/PM.parquet": {
-   "bars": 4711,
+   "bars": 4712,
    "first_day": "2008-03-17",
    "from": 1205726400,
-   "hash": "73251ab5ff495a9d",
-   "last_day": "2026-11-27",
-   "to": 1795789800
+   "hash": "3f83e45dc48bde52",
+   "last_day": "2026-11-30",
+   "to": 1796049000
   },
   "candles_stk/SO.parquet": {
-   "bars": 11323,
+   "bars": 11324,
    "first_day": "1981-12-31",
    "from": 378622800,
-   "hash": "b2f2c5e9d007b301",
-   "last_day": "2026-11-27",
-   "to": 1795789800
+   "hash": "398c8da6b20621ec",
+   "last_day": "2026-11-30",
+   "to": 1796049000
   }
  },
  "interval": "1d",
