@@ -1,6 +1,38 @@
 {
  "strategies": [
   {
+   "id": "oLB2PkCA8JZVtoZH5GJy",
+   "name": "z szerokiego przeszukania",
+   "run_id": "20261202-144856",
+   "created": 1796222936,
+   "verdict": "green",
+   "verdict_note": "wszystkie testy zaliczone",
+   "n_variants": 6,
+   "hypothesis": "Z szerokiego przeszukania (230 tys. reguł D1, ocena na miesięcznych wynikach portfela, przebiegi zerowe,\nresearch/szukanie_d1/). Waluta silna od 2–12 miesięcy, która chwilowo mocno spadła poniżej swojej krótkiej średniej, częściej\nwraca do średniej, niż spada dalej — i lustrzanie dla słabej waluty, która chwilowo wzrosła. Płatnik: krótkie ruchy przeciw\ntrendowi to głównie realizacja zysków i zamykanie pozycji; duzi gracze trzymający trend dokupują na cofnięciu.\nWyjście: cel = średnia z dnia sygnału (powrót do średniej), bez stopu cenowego, najwyżej 20 dni handlu.\nTrend 20-dniowy w przeszukaniu NIE działał — tylko 60–250 dni. Wersje = środek płaskowyżu, wybrane przed testem 2022–2026.",
+   "pairs": [
+    "AUDUSD",
+    "EURGBP",
+    "EURJPY",
+    "EURUSD",
+    "GBPUSD",
+    "USDCAD",
+    "USDCHF",
+    "USDJPY"
+   ],
+   "data_from": 846633600,
+   "data_to": 1796083200,
+   "source": "yahoo",
+   "engine_version": "0.15.0",
+   "best_exit": "poziomy TP/SL ze strategii, max 20",
+   "is_mean_r": 0.536021,
+   "oos_mean_r": 0.170794,
+   "oos_mean_pips": 15.583889,
+   "oos_trades": 127,
+   "demo": false,
+   "timeframe": "D1",
+   "d1_background": false
+  },
+  {
    "id": "6wzKUigQvRVkWOImnKtK",
    "name": "D4",
    "run_id": "20261202-143336",
@@ -63,38 +95,6 @@
    "demo": false,
    "timeframe": "H1",
    "d1_background": true
-  },
-  {
-   "id": "oLB2PkCA8JZVtoZH5GJy",
-   "name": "z szerokiego przeszukania",
-   "run_id": "20261202-075652",
-   "created": 1796198212,
-   "verdict": "green",
-   "verdict_note": "wszystkie testy zaliczone",
-   "n_variants": 6,
-   "hypothesis": "Z szerokiego przeszukania (230 tys. reguł D1, ocena na miesięcznych wynikach portfela, przebiegi zerowe,\nresearch/szukanie_d1/). Waluta silna od 2–12 miesięcy, która chwilowo mocno spadła poniżej swojej krótkiej średniej, częściej\nwraca do średniej, niż spada dalej — i lustrzanie dla słabej waluty, która chwilowo wzrosła. Płatnik: krótkie ruchy przeciw\ntrendowi to głównie realizacja zysków i zamykanie pozycji; duzi gracze trzymający trend dokupują na cofnięciu.\nWyjście: cel = średnia z dnia sygnału (powrót do średniej), bez stopu cenowego, najwyżej 20 dni handlu.\nTrend 20-dniowy w przeszukaniu NIE działał — tylko 60–250 dni. Wersje = środek płaskowyżu, wybrane przed testem 2022–2026.",
-   "pairs": [
-    "AUDUSD",
-    "EURGBP",
-    "EURJPY",
-    "EURUSD",
-    "GBPUSD",
-    "USDCAD",
-    "USDCHF",
-    "USDJPY"
-   ],
-   "data_from": 846633600,
-   "data_to": 1796083200,
-   "source": "yahoo",
-   "engine_version": "0.15.0",
-   "best_exit": "poziomy TP/SL ze strategii, max 20",
-   "is_mean_r": 0.536021,
-   "oos_mean_r": 0.170794,
-   "oos_mean_pips": 15.583889,
-   "oos_trades": 127,
-   "demo": false,
-   "timeframe": "D1",
-   "d1_background": false
   },
   {
    "id": "gIPnPA10nGGhKSN9VjRb",
