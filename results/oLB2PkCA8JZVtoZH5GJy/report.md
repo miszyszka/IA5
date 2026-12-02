@@ -1,6 +1,6 @@
 # Raport strategii: z szerokiego przeszukania
 
-Run `20261201-172356` · silnik 0.15.0 · kod `0e48d96b398f1927` · dane `68c7d1f447671a36`
+Run `20261202-031342` · silnik 0.15.0 · kod `0e48d96b398f1927` · dane `ae1f29fe023f2807`
 
 ## Werdykt: 🟢 ZIELONY — wszystkie testy zaliczone
 
@@ -8,7 +8,7 @@ Run `20261201-172356` · silnik 0.15.0 · kod `0e48d96b398f1927` · dane `68c7d1
 |---|---|---|
 | expectancy netto OOS > 0 | ✔ | 15.58 |
 | percentyl benchmarku ≥ 95 | ✔ | 100.00 |
-| PBO < 0,3 | ✔ | 0.05 |
+| PBO < 0,3 | ✔ | 0.07 |
 | DSR ≥ 0,95 | ✔ | 0.97 |
 | dodatni przy spreadzie ×1,5 | ✔ | 49.31 |
 
@@ -23,7 +23,7 @@ Trend 20-dniowy w przeszukaniu NIE działał — tylko 60–250 dni. Wersje = ś
 
 ## Dane i model wykonania
 
-- Pary: AUDUSD, EURGBP, EURJPY, EURUSD, GBPUSD, USDCAD, USDCHF, USDJPY; świece D1 od 1996-10-30 do 2026-11-30; źródło: yahoo.
+- Pary: AUDUSD, EURGBP, EURJPY, EURUSD, GBPUSD, USDCAD, USDCHF, USDJPY; świece D1 od 1996-10-30 do 2026-12-01; źródło: yahoo.
 
 - In-sample do 2019-05-24, out-of-sample (ostatnie 25%) od tej daty. Ranking i wybór wariantu tylko po IS. OOS tego okresu widziało już 10 wersji kodu strategii i 15 kandydatów eksploracji; ta strategia: 1 wersji. To dużo — OOS traci czystość; prawdziwym testem jest forward od zamrożenia (W4).
 
@@ -43,7 +43,7 @@ Trend 20-dniowy w przeszukaniu NIE działał — tylko 60–250 dni. Wersje = ś
 
 - **Przetestowane warianty: 6** (6 wejścia × 1 wyjść).
 
-- Pominięte sygnały, średnio na wariant: 1,191 (limit otwartych pozycji w parze), 0.7 (brak danych do wyjścia); 0 wejść w rozgrzewce ATR, 0 sygnałów poza oknem 07:00–17:00 czasu polskiego (B11), anulowane transakcje, średnio na wariant: 1.8 (przerwa w dostępie do danych), 0.0 (sygnał, wejście lub wyjście na świecy uzupełnionej) — D-032.
+- Pominięte sygnały, średnio na wariant: 1,191 (limit otwartych pozycji w parze), 0.5 (brak danych do wyjścia); 0 wejść w rozgrzewce ATR, 0 sygnałów poza oknem 07:00–17:00 czasu polskiego (B11), anulowane transakcje, średnio na wariant: 1.8 (przerwa w dostępie do danych), 0.0 (sygnał, wejście lub wyjście na świecy uzupełnionej) — D-032.
 
 ## Top 10 wariantów (ranking po IS, min. 30 transakcji IS)
 
@@ -54,7 +54,7 @@ Trend 20-dniowy w przeszukaniu NIE działał — tylko 60–250 dni. Wersje = ś
 | 3 | poziomy TP/SL ze strategii, max 20 | cfg=3 | 339 | 0.36 | 49.33 | 70.8 | 172 | 0.19 | 10.47 |
 | 4 | poziomy TP/SL ze strategii, max 20 | cfg=0 | 407 | 0.27 | 33.73 | 82.6 | 210 | 0.17 | 9.97 |
 | 5 | poziomy TP/SL ze strategii, max 20 | cfg=4 | 473 | 0.20 | 28.14 | 74.2 | 259 | 0.08 | 9.46 |
-| 6 | poziomy TP/SL ze strategii, max 20 | cfg=2 | 643 | 0.19 | 28.03 | 78.7 | 361 | 0.21 | 15.16 |
+| 6 | poziomy TP/SL ze strategii, max 20 | cfg=2 | 643 | 0.19 | 28.03 | 78.7 | 362 | 0.22 | 15.33 |
 
 ## Najlepszy wariant IS: poziomy TP/SL ze strategii, max 20 (cfg=5)
 
@@ -496,11 +496,11 @@ Dni = dni kalendarzowe od wejścia (open świecy) do wyjścia. Pozycja **OTWARTA
 
 ## Walidacja
 
-- **Benchmark losowych wejść** (1000 losowań, te same pary, kierunki i wyjście): wynik 50.13 pips/transakcję, percentyl **100.0** (losowe: 5%=-22.07, mediana=0.72, 95%=22.51).
+- **Benchmark losowych wejść** (1000 losowań, te same pary, kierunki i wyjście): wynik 50.13 pips/transakcję, percentyl **100.0** (losowe: 5%=-22.49, mediana=0.81, 95%=23.07).
 
 - **Deflated Sharpe Ratio**: 0.967 (Sharpe na transakcję 0.242, próg przy 6 próbach 0.091).
 
-- **PBO** (CSCV, 16 bloków, 6 wariantów): 0.053 — szansa, że najlepszy wariant IS wypada poniżej mediany poza próbą.
+- **PBO** (CSCV, 16 bloków, 6 wariantów): 0.070 — szansa, że najlepszy wariant IS wypada poniżej mediany poza próbą.
 
 - **Walk-forward** (okna kotwiczone, wybór najlepszego wariantu przed każdym oknem): 250 transakcji, śr. 34.23 pips, 0.44 R.
 
