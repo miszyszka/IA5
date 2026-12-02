@@ -1,6 +1,6 @@
 # Raport strategii: Powrót
 
-Run `20261201-172404` · silnik 0.15.0 · kod `12864a1b4312df32` · dane `e950e0d10b77e3af`
+Run `20261202-031351` · silnik 0.15.0 · kod `12864a1b4312df32` · dane `51a31b9f2ba47bf0`
 
 ## Werdykt: 🟡 ŻÓŁTY — zaliczone 4 z 5 testów
 
@@ -397,7 +397,7 @@ Dni = dni kalendarzowe od wejścia (open świecy) do wyjścia. Pozycja **OTWARTA
 
 ## Walidacja
 
-- **Benchmark losowych wejść** (1000 losowań, te same pary, kierunki i wyjście): wynik 10.44 pips/transakcję, percentyl **100.0** (losowe: 5%=-6.53, mediana=-1.72, 95%=2.80).
+- **Benchmark losowych wejść** (1000 losowań, te same pary, kierunki i wyjście): wynik 10.44 pips/transakcję, percentyl **100.0** (losowe: 5%=-6.79, mediana=-1.54, 95%=3.13).
 
 - **Deflated Sharpe Ratio**: 0.701 (Sharpe na transakcję 0.215, próg przy 5 próbach 0.160).
 
