@@ -1,16 +1,16 @@
 # Raport strategii: D4
 
-Run `20261202-010639` · silnik 0.15.0 · kod `eacbc8e0c92d8c83` · dane `ae1f29fe023f2807`
+Run `20261202-074614` · silnik 0.15.0 · kod `eacbc8e0c92d8c83` · dane `429da5470fb96b07`
 
 ## Werdykt: 🟢 ZIELONY — wszystkie testy zaliczone
 
 | test | wynik | wartość |
 |---|---|---|
-| expectancy netto OOS > 0 | ✔ | 541.81 |
+| expectancy netto OOS > 0 | ✔ | 542.45 |
 | percentyl benchmarku ≥ 95 | ✔ | 100.00 |
 | PBO < 0,3 | nie dotyczy | — |
 | DSR ≥ 0,95 | ✔ | 1.00 |
-| dodatni przy spreadzie ×1,5 | ✔ | 636.17 |
+| dodatni przy spreadzie ×1,5 | ✔ | 636.40 |
 
 ## Hipoteza
 
@@ -49,7 +49,7 @@ Hipoteza zapisana PRZED liczeniem.
 
 | # | wyjście | parametry | IS trans. | IS śr. R | IS śr. pips | IS win % | OOS trans. | OOS śr. R | OOS śr. pips |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | poziomy TP/SL ze strategii, bez limitu czasu | — | 64 | 9.05 | 779.73 | 100.0 | 96 | 6.95 | 541.81 |
+| 1 | poziomy TP/SL ze strategii, bez limitu czasu | — | 64 | 9.04 | 779.36 | 100.0 | 96 | 6.96 | 542.45 |
 
 ## Najlepszy wariant IS: poziomy TP/SL ze strategii, bez limitu czasu (—)
 
@@ -61,9 +61,9 @@ Hipoteza zapisana PRZED liczeniem.
 | EURGBP | 4 | 480.0 | 1 920.1 | 100.0 |
 | EURJPY | 20 | 921.3 | 18 425.1 | 100.0 |
 | EURUSD | 28 | 938.0 | 26 264.6 | 100.0 |
-| GBPUSD | 10 | 583.1 | 5 831.0 | 100.0 |
+| GBPUSD | 10 | 580.7 | 5 807.3 | 100.0 |
 | USDCAD | 13 | 774.1 | 10 063.2 | 100.0 |
-| USDCHF | 23 | 232.0 | 5 335.4 | 56.5 |
+| USDCHF | 23 | 234.6 | 5 396.4 | 56.5 |
 | USDJPY | 15 | 635.5 | 9 531.8 | 100.0 |
 
 ### Według roku
@@ -77,20 +77,20 @@ Hipoteza zapisana PRZED liczeniem.
 | 2022 | 29 | 643.3 | 18 655.5 | 100.0 |
 | 2023 | 10 | 589.2 | 5 891.9 | 100.0 |
 | 2025 | 10 | 807.6 | 8 075.5 | 100.0 |
-| 2026 | 30 | 255.5 | 7 664.4 | 66.7 |
+| 2026 | 30 | 256.7 | 7 701.7 | 66.7 |
 
 ### IS i OOS
 
 | próba | transakcje | śr. pips | suma pips | win % |
 |---|---|---|---|---|
-| IS | 64 | 779.7 | 49 902.7 | 100.0 |
-| OOS | 96 | 541.8 | 52 014.2 | 89.6 |
+| IS | 64 | 779.4 | 49 879.0 | 100.0 |
+| OOS | 96 | 542.5 | 52 075.2 | 89.6 |
 
 ### Kapitał
 
 | depozyt | kapitał końcowy | zwrot % | CAGR % | max obsunięcie % | obsunięcie z otwartymi (MAE) % | Sharpe | pominięte (depozyt) | pominięte (limit walut) | pominięte (hamulec) |
 |---|---|---|---|---|---|---|---|---|---|
-| 1.0% | 105 389 | 953.9 | 26.4 | -6.9 | -96.0 | 1.28 | 0 | 0 | 0 |
+| 1.0% | 105 559 | 955.6 | 26.4 | -6.7 | -96.0 | 1.28 | 0 | 0 | 0 |
 
 ### Czas trwania transakcji i pozycje otwarte (D-062)
 
@@ -99,53 +99,53 @@ Dni = dni kalendarzowe od wejścia (open świecy) do wyjścia. Pozycja **OTWARTA
 | grupa | transakcje | min | mediana | średnia | p90 | max | śr. pips netto | suma pips netto |
 |---|---|---|---|---|---|---|---|---|
 | zamknięte | 140 | 3 | 265 | 393 | 1 047 | 1 094 | 705.6 | 98 785 |
-| OTWARTE na koniec danych | 20 | 1 085 | 2 422 | 2 408 | 3 657 | 3 670 | 156.6 | 3 132 |
-| wszystkie | 160 | 3 | 306 | 645 | 1 190 | 3 670 | 637.0 | 101 917 |
+| OTWARTE na koniec danych | 20 | 1 085 | 2 422 | 2 408 | 3 657 | 3 670 | 158.5 | 3 170 |
+| wszystkie | 160 | 3 | 306 | 645 | 1 190 | 3 670 | 637.2 | 101 954 |
 
-Pozycje otwarte mają w tabeli poniżej status OTWARTA; ich wynik jest niezrealizowany (suma 3 132 pips netto).
+Pozycje otwarte mają w tabeli poniżej status OTWARTA; ich wynik jest niezrealizowany (suma 3 170 pips netto).
 
 | para | kier. | wejście | wyjście / stan na | dni | dni handlu | status | powód | pips netto |
 |---|---|---|---|---|---|---|---|---|
 | AUDUSD | long | 2016-11-14 | 2017-09-08 | 299 | 211 | zamknięta | TP | 515.7 |
 | EURJPY | long | 2016-11-14 | 2017-09-18 | 309 | 204 | zamknięta | TP | 1 661.6 |
 | EURUSD | long | 2016-11-14 | 2017-08-29 | 289 | 200 | zamknięta | TP | 1 161.2 |
-| GBPUSD | long | 2016-11-14 | 2026-12-02 | 3 670 | 2 542 | OTWARTA | otwarta | 439.4 |
+| GBPUSD | long | 2016-11-14 | 2026-12-02 | 3 670 | 2 542 | OTWARTA | otwarta | 437.0 |
 | AUDUSD | long | 2016-11-21 | 2017-07-27 | 249 | 176 | zamknięta | TP | 730.9 |
 | EURJPY | long | 2016-11-21 | 2017-09-18 | 302 | 199 | zamknięta | TP | 1 475.8 |
-| GBPUSD | long | 2016-11-21 | 2026-12-02 | 3 663 | 2 537 | OTWARTA | otwarta | 693.6 |
+| GBPUSD | long | 2016-11-21 | 2026-12-02 | 3 663 | 2 537 | OTWARTA | otwarta | 691.2 |
 | EURUSD | long | 2016-11-22 | 2017-08-28 | 280 | 194 | zamknięta | TP | 1 328.7 |
 | AUDUSD | long | 2016-11-28 | 2017-07-27 | 242 | 171 | zamknięta | TP | 602.9 |
 | EURJPY | long | 2016-11-28 | 2017-09-18 | 295 | 194 | zamknięta | TP | 1 254.2 |
-| GBPUSD | long | 2016-11-28 | 2026-12-02 | 3 656 | 2 532 | OTWARTA | otwarta | 533.6 |
+| GBPUSD | long | 2016-11-28 | 2026-12-02 | 3 656 | 2 532 | OTWARTA | otwarta | 531.2 |
 | EURUSD | long | 2016-11-29 | 2017-08-25 | 270 | 188 | zamknięta | TP | 1 328.4 |
 | AUDUSD | long | 2016-12-05 | 2017-07-27 | 235 | 166 | zamknięta | TP | 594.8 |
-| GBPUSD | long | 2016-12-05 | 2026-12-02 | 3 649 | 2 527 | OTWARTA | otwarta | 347.0 |
+| GBPUSD | long | 2016-12-05 | 2026-12-02 | 3 649 | 2 527 | OTWARTA | otwarta | 344.6 |
 | EURJPY | long | 2016-12-06 | 2017-09-18 | 287 | 189 | zamknięta | TP | 948.2 |
 | EURUSD | long | 2016-12-06 | 2017-08-25 | 263 | 183 | zamknięta | TP | 1 171.6 |
 | AUDUSD | long | 2016-12-12 | 2017-07-27 | 228 | 161 | zamknięta | TP | 575.0 |
-| GBPUSD | long | 2016-12-12 | 2026-12-02 | 3 642 | 2 522 | OTWARTA | otwarta | 423.6 |
+| GBPUSD | long | 2016-12-12 | 2026-12-02 | 3 642 | 2 522 | OTWARTA | otwarta | 421.2 |
 | EURJPY | long | 2016-12-13 | 2017-09-12 | 274 | 181 | zamknięta | TP | 954.6 |
 | EURUSD | long | 2016-12-13 | 2017-08-25 | 256 | 178 | zamknięta | TP | 1 268.3 |
 | AUDUSD | long | 2016-12-19 | 2017-07-27 | 221 | 156 | zamknięta | TP | 722.2 |
-| GBPUSD | long | 2016-12-19 | 2026-12-02 | 3 635 | 2 517 | OTWARTA | otwarta | 527.4 |
+| GBPUSD | long | 2016-12-19 | 2026-12-02 | 3 635 | 2 517 | OTWARTA | otwarta | 525.0 |
 | EURJPY | long | 2016-12-20 | 2017-09-12 | 267 | 176 | zamknięta | TP | 1 004.0 |
 | EURUSD | long | 2016-12-20 | 2017-08-03 | 227 | 157 | zamknięta | TP | 1 485.9 |
 | AUDUSD | long | 2016-12-26 | 2017-07-27 | 214 | 151 | zamknięta | TP | 825.7 |
-| GBPUSD | long | 2016-12-26 | 2026-12-02 | 3 628 | 2 512 | OTWARTA | otwarta | 726.9 |
+| GBPUSD | long | 2016-12-26 | 2026-12-02 | 3 628 | 2 512 | OTWARTA | otwarta | 724.5 |
 | EURJPY | long | 2016-12-27 | 2017-09-12 | 260 | 171 | zamknięta | TP | 918.4 |
 | EURUSD | long | 2016-12-27 | 2017-08-03 | 220 | 152 | zamknięta | TP | 1 413.6 |
 | AUDUSD | long | 2017-01-02 | 2017-07-26 | 206 | 145 | zamknięta | TP | 781.7 |
-| GBPUSD | long | 2017-01-02 | 2026-12-02 | 3 621 | 2 507 | OTWARTA | otwarta | 667.4 |
+| GBPUSD | long | 2017-01-02 | 2026-12-02 | 3 621 | 2 507 | OTWARTA | otwarta | 665.0 |
 | EURJPY | long | 2017-01-03 | 2017-08-30 | 240 | 158 | zamknięta | TP | 873.1 |
 | EURUSD | long | 2017-01-04 | 2017-08-02 | 211 | 146 | zamknięta | TP | 1 429.2 |
 | AUDUSD | long | 2017-01-09 | 2017-07-20 | 193 | 136 | zamknięta | TP | 667.7 |
-| GBPUSD | long | 2017-01-10 | 2026-12-02 | 3 613 | 2 502 | OTWARTA | otwarta | 845.1 |
+| GBPUSD | long | 2017-01-10 | 2026-12-02 | 3 613 | 2 502 | OTWARTA | otwarta | 842.7 |
 | EURJPY | long | 2017-01-11 | 2017-08-30 | 232 | 153 | zamknięta | TP | 919.2 |
 | EURUSD | long | 2017-01-11 | 2017-08-01 | 203 | 140 | zamknięta | TP | 1 272.7 |
 | AUDUSD | long | 2017-01-16 | 2017-07-20 | 186 | 131 | zamknięta | TP | 469.2 |
 | EURJPY | long | 2017-01-18 | 2017-08-02 | 197 | 129 | zamknięta | TP | 1 053.4 |
 | EURUSD | long | 2017-01-18 | 2017-07-31 | 195 | 134 | zamknięta | TP | 1 108.5 |
-| GBPUSD | long | 2017-01-18 | 2026-12-02 | 3 605 | 2 497 | OTWARTA | otwarta | 627.0 |
+| GBPUSD | long | 2017-01-18 | 2026-12-02 | 3 605 | 2 497 | OTWARTA | otwarta | 624.7 |
 | USDCAD | long | 2017-09-07 | 2017-10-27 | 50 | 36 | zamknięta | TP | 757.5 |
 | USDCAD | long | 2017-09-14 | 2017-10-27 | 43 | 31 | zamknięta | TP | 711.4 |
 | USDCAD | long | 2018-01-29 | 2018-03-16 | 46 | 34 | zamknięta | TP | 701.4 |
@@ -256,40 +256,40 @@ Pozycje otwarte mają w tabeli poniżej status OTWARTA; ich wynik jest niezreali
 | AUDUSD | long | 2023-04-16 | 2026-03-11 | 1 059 | 721 | zamknięta | TP | 442.6 |
 | AUDUSD | long | 2023-04-24 | 2026-03-11 | 1 051 | 716 | zamknięta | TP | 446.5 |
 | AUDUSD | long | 2023-05-01 | 2026-03-12 | 1 045 | 712 | zamknięta | TP | 528.9 |
-| USDCHF | long | 2023-07-11 | 2026-12-02 | 1 239 | 849 | OTWARTA | otwarta | -325.2 |
-| USDCHF | long | 2023-07-18 | 2026-12-02 | 1 232 | 844 | OTWARTA | otwarta | -114.1 |
-| USDCHF | long | 2023-07-26 | 2026-12-02 | 1 224 | 839 | OTWARTA | otwarta | -153.0 |
-| USDCHF | long | 2023-08-03 | 2026-12-02 | 1 216 | 834 | OTWARTA | otwarta | -279.8 |
-| USDCHF | long | 2023-08-10 | 2026-12-02 | 1 209 | 829 | OTWARTA | otwarta | -305.5 |
-| USDCHF | long | 2023-08-17 | 2026-12-02 | 1 202 | 824 | OTWARTA | otwarta | -320.0 |
-| USDCHF | long | 2023-08-30 | 2026-12-02 | 1 189 | 815 | OTWARTA | otwarta | -318.7 |
-| USDCHF | long | 2023-11-29 | 2026-12-02 | 1 099 | 752 | OTWARTA | otwarta | -306.6 |
-| USDCHF | long | 2023-12-06 | 2026-12-02 | 1 092 | 747 | OTWARTA | otwarta | -287.0 |
-| USDCHF | long | 2023-12-13 | 2026-12-02 | 1 085 | 742 | OTWARTA | otwarta | -288.9 |
+| USDCHF | long | 2023-07-11 | 2026-12-02 | 1 239 | 849 | OTWARTA | otwarta | -319.1 |
+| USDCHF | long | 2023-07-18 | 2026-12-02 | 1 232 | 844 | OTWARTA | otwarta | -108.0 |
+| USDCHF | long | 2023-07-26 | 2026-12-02 | 1 224 | 839 | OTWARTA | otwarta | -146.9 |
+| USDCHF | long | 2023-08-03 | 2026-12-02 | 1 216 | 834 | OTWARTA | otwarta | -273.7 |
+| USDCHF | long | 2023-08-10 | 2026-12-02 | 1 209 | 829 | OTWARTA | otwarta | -299.4 |
+| USDCHF | long | 2023-08-17 | 2026-12-02 | 1 202 | 824 | OTWARTA | otwarta | -313.9 |
+| USDCHF | long | 2023-08-30 | 2026-12-02 | 1 189 | 815 | OTWARTA | otwarta | -312.6 |
+| USDCHF | long | 2023-11-29 | 2026-12-02 | 1 099 | 752 | OTWARTA | otwarta | -300.5 |
+| USDCHF | long | 2023-12-06 | 2026-12-02 | 1 092 | 747 | OTWARTA | otwarta | -280.9 |
+| USDCHF | long | 2023-12-13 | 2026-12-02 | 1 085 | 742 | OTWARTA | otwarta | -282.8 |
 
 ## Walidacja
 
-- **Benchmark losowych wejść** (1000 losowań, te same pary, kierunki i wyjście): wynik 636.98 pips/transakcję, percentyl **100.0** (losowe: 5%=-125.96, mediana=50.88, 95%=240.20).
+- **Benchmark losowych wejść** (1000 losowań, te same pary, kierunki i wyjście): wynik 637.21 pips/transakcję, percentyl **100.0** (losowe: 5%=-125.12, mediana=51.56, 95%=241.14).
 
-- **Deflated Sharpe Ratio**: 1.000 (Sharpe na transakcję 2.809, próg przy 1 próbach 0.000).
+- **Deflated Sharpe Ratio**: 1.000 (Sharpe na transakcję 2.805, próg przy 1 próbach 0.000).
 
 - **PBO** (CSCV, — bloków, 1 wariantów): — — szansa, że najlepszy wariant IS wypada poniżej mediany poza próbą.
 
-- **Walk-forward** (okna kotwiczone, wybór najlepszego wariantu przed każdym oknem): 90 transakcji, śr. 528.24 pips, 6.72 R.
+- **Walk-forward** (okna kotwiczone, wybór najlepszego wariantu przed każdym oknem): 90 transakcji, śr. 528.92 pips, 6.73 R.
 
-- **Bootstrap 95%** średnich pipsów: całość [583.22; 690.92], OOS [475.66; 602.89].
+- **Bootstrap 95%** średnich pipsów: całość [583.62; 691.04], OOS [476.55; 603.27].
 
-- **Spread**: ×1 636.98, ×1,5 636.17, ×2 635.36 pips/transakcję.
+- **Spread**: ×1 637.21, ×1,5 636.40, ×2 635.59 pips/transakcję.
 
 - TP i SL w tej samej świecy bez rozstrzygnięcia: 0.00% transakcji.
 
-- **Noce (swap pominięty, O5)**: średnio 644.9 nocy na transakcję, 100% transakcji przez 21:00 UTC; wynik netto przy koszcie nocy 0,5 pipsa: 314.51, 1 pips: -7.96 pips/transakcję.
+- **Noce (swap pominięty, O5)**: średnio 644.9 nocy na transakcję, 100% transakcji przez 21:00 UTC; wynik netto przy koszcie nocy 0,5 pipsa: 314.74, 1 pips: -7.73 pips/transakcję.
 
 - **Korelacja z innymi strategiami** (D-075, tygodniowe sumy R najlepszego wariantu, min. 26 wspólnych tygodni): D2 +0.49, D4 v2 +0.41, D3 +0.26, 5 X EMA +0.20, 4H +0.16, power of 3 +0.16, Strategia 6 -0.12, Powrót v2 jedna para +0.11. Niska (|r| < 0,3) = dobry składnik księgi.
 
 ## Forward test od zamrożenia (W4, D-056)
 
-- Zamrożona 2026-11-30; oceniany wariant: poziomy TP/SL ze strategii, bez limitu czasu (zamrożony, nie ranking); oczekiwanie sprzed zamrożenia: 636.98 pips / 7.79 R na transakcję (160 transakcji).
+- Zamrożona 2026-11-30; oceniany wariant: poziomy TP/SL ze strategii, bez limitu czasu (zamrożony, nie ranking); oczekiwanie sprzed zamrożenia: 637.21 pips / 7.79 R na transakcję (160 transakcji).
 - Jeszcze żadnej transakcji od zamrożenia.
 
 ## Znane ograniczenia
@@ -302,7 +302,7 @@ Pozycje otwarte mają w tabeli poniżej status OTWARTA; ich wynik jest niezreali
 
 - Benchmark losowy nie stosuje reguły jednej pozycji na parę.
 
-- **Pozycje otwarte (D-061, wyjście bez limitu czasu):** 20 z 160 transakcji (12.5%) nie zamknęło się do końca danych — liczone po ostatnim close jako wynik niezrealizowany; średnio 156.61 pips netto na pozycję. Wynik realny zależy od tego, czy cena jeszcze wróci do poziomu; nie ma stopu, więc przegrywająca pozycja trwa.
+- **Pozycje otwarte (D-061, wyjście bez limitu czasu):** 20 z 160 transakcji (12.5%) nie zamknęło się do końca danych — liczone po ostatnim close jako wynik niezrealizowany; średnio 158.48 pips netto na pozycję. Wynik realny zależy od tego, czy cena jeszcze wróci do poziomu; nie ma stopu, więc przegrywająca pozycja trwa.
 
 ## Kod strategii
 

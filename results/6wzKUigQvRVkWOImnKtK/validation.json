@@ -3,34 +3,34 @@
  "best_exit": "poziomy TP/SL ze strategii, bez limitu czasu",
  "best_params": {},
  "oos_trades": 96,
- "oos_mean_pips": 541.814697,
- "oos_mean_r": 6.946194,
- "is_mean_r": 9.046132,
+ "oos_mean_pips": 542.450134,
+ "oos_mean_r": 6.956828,
+ "is_mean_r": 9.042937,
  "pinned_variant": true,
  "rank_is": 1,
  "forward": {
   "since": 1796060488,
   "trades": 0,
   "pre_trades": 160,
-  "expected_pips": 636.980957,
-  "expected_r": 7.78617
+  "expected_pips": 637.213989,
+  "expected_r": 7.791272
  },
  "benchmark": {
   "sims": 1000,
-  "actual_mean_pips": 636.980957,
+  "actual_mean_pips": 637.213989,
   "percentile": 100.0,
-  "p5": -125.957196,
-  "p50": 50.875406,
-  "p95": 240.195494
+  "p5": -125.123006,
+  "p50": 51.557839,
+  "p95": 241.135924
  },
  "dsr": {
   "dsr": 1.0,
-  "sharpe": 2.808975,
+  "sharpe": 2.804545,
   "sharpe0": 0.0,
   "trials": 1,
   "trades": 64,
-  "skew": 0.588839,
-  "kurtosis": 2.854061
+  "skew": 0.584525,
+  "kurtosis": 2.852914
  },
  "pbo": {
   "pbo": null,
@@ -42,7 +42,7 @@
     "from": 1568419200,
     "to": 1613088000,
     "variant_id": 0,
-    "train_r": 9.155898,
+    "train_r": 9.152978,
     "test_trades": 31,
     "test_r": 9.377167,
     "test_pips": 630.477722
@@ -51,7 +51,7 @@
     "from": 1613088000,
     "to": 1657756800,
     "variant_id": 0,
-    "train_r": 9.223813,
+    "train_r": 9.221788,
     "test_trades": 24,
     "test_r": 9.255965,
     "test_pips": 736.721924
@@ -60,50 +60,50 @@
     "from": 1657756800,
     "to": 1702425601,
     "variant_id": 0,
-    "train_r": 9.229986,
+    "train_r": 9.22835,
     "test_trades": 35,
-    "test_r": 2.629683,
-    "test_pips": 294.72052
+    "test_r": 2.658847,
+    "test_pips": 296.463379
    }
   ],
   "trades": 90,
-  "mean_r": 6.720825,
-  "mean_pips": 528.237305
+  "mean_r": 6.732167,
+  "mean_pips": 528.915039
  },
  "bootstrap": {
   "all": {
-   "low": 583.220352,
-   "high": 690.916506,
+   "low": 583.620285,
+   "high": 691.036305,
    "n": 160
   },
   "oos": {
-   "low": 475.656327,
-   "high": 602.89242,
+   "low": 476.549079,
+   "high": 603.272077,
    "n": 96
   }
  },
  "spread": {
-  "x1": 636.980935,
-  "x1_5": 636.169685,
-  "x2": 635.358435
+  "x1": 637.213914,
+  "x1_5": 636.402664,
+  "x2": 635.591414
  },
  "swap": {
   "nights_mean": 644.94375,
   "nights_total": 103191.0,
   "overnight_pct": 100.0,
-  "x0_5": 314.50906,
-  "x1": -7.962815
+  "x0_5": 314.74204,
+  "x1": -7.729835
  },
  "ambiguous_pct": 0.0,
  "equity": {
   "1.0": {
-   "final": 105389.093213,
-   "return_pct": 953.890932,
-   "cagr_pct": 26.413035,
-   "max_dd_pct": -6.870312,
+   "final": 105559.470586,
+   "return_pct": 955.594706,
+   "cagr_pct": 26.433359,
+   "max_dd_pct": -6.715035,
    "max_dd_mae_pct": -95.990581,
-   "calmar": 3.844518,
-   "sharpe": 1.275705,
+   "calmar": 3.936444,
+   "sharpe": 1.276921,
    "sortino": null,
    "longest_underwater_days": 0.0,
    "taken": 160,
@@ -126,7 +126,7 @@
    {
     "test": "expectancy netto OOS > 0",
     "ok": true,
-    "value": 541.814697
+    "value": 542.450134
    },
    {
     "test": "percentyl benchmarku ≥ 95",
@@ -147,7 +147,7 @@
    {
     "test": "dodatni przy spreadzie ×1,5",
     "ok": true,
-    "value": 636.169685
+    "value": 636.402664
    }
   ]
  },
