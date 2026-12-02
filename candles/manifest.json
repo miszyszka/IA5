@@ -13,10 +13,10 @@
    "to": 1767222000
   },
   "candles/AUDUSD/2026.parquet": {
-   "bars": 5594,
+   "bars": 5595,
    "from": 1767225600,
-   "hash": "384a5edcfbab38de",
-   "to": 1796191200
+   "hash": "81cfbdbec96b52d4",
+   "to": 1796194800
   },
   "candles/EURGBP/2024.parquet": {
    "bars": 1108,
@@ -31,10 +31,10 @@
    "to": 1767222000
   },
   "candles/EURGBP/2026.parquet": {
-   "bars": 5582,
+   "bars": 5583,
    "from": 1767225600,
-   "hash": "f41eeb6524a478cf",
-   "to": 1796191200
+   "hash": "ccb856a4a080291e",
+   "to": 1796194800
   },
   "candles/EURJPY/2024.parquet": {
    "bars": 1108,
@@ -49,10 +49,10 @@
    "to": 1767218400
   },
   "candles/EURJPY/2026.parquet": {
-   "bars": 5576,
+   "bars": 5577,
    "from": 1767229200,
-   "hash": "30548ebddb254821",
-   "to": 1796191200
+   "hash": "bd5f3f87c7cb6702",
+   "to": 1796194800
   },
   "candles/EURUSD/2024.parquet": {
    "bars": 1105,
@@ -67,10 +67,10 @@
    "to": 1767222000
   },
   "candles/EURUSD/2026.parquet": {
-   "bars": 5575,
+   "bars": 5576,
    "from": 1767225600,
-   "hash": "58ea4ff367f9fa8b",
-   "to": 1796191200
+   "hash": "197ab409699c6011",
+   "to": 1796194800
   },
   "candles/GBPUSD/2024.parquet": {
    "bars": 1106,
@@ -85,10 +85,10 @@
    "to": 1767222000
   },
   "candles/GBPUSD/2026.parquet": {
-   "bars": 5577,
+   "bars": 5578,
    "from": 1767225600,
-   "hash": "ab728011c05db162",
-   "to": 1796191200
+   "hash": "463a175fdf645ba4",
+   "to": 1796194800
   },
   "candles/USDCAD/2024.parquet": {
    "bars": 1117,
@@ -103,10 +103,10 @@
    "to": 1767222000
   },
   "candles/USDCAD/2026.parquet": {
-   "bars": 5592,
+   "bars": 5593,
    "from": 1767225600,
-   "hash": "5658e504e4450261",
-   "to": 1796191200
+   "hash": "c13f58a727b5ef12",
+   "to": 1796194800
   },
   "candles/USDCHF/2024.parquet": {
    "bars": 1102,
@@ -121,10 +121,10 @@
    "to": 1767214800
   },
   "candles/USDCHF/2026.parquet": {
-   "bars": 5551,
+   "bars": 5552,
    "from": 1767229200,
-   "hash": "0c843cecec3f3757",
-   "to": 1796191200
+   "hash": "d8c998ad8c8ea7f2",
+   "to": 1796194800
   },
   "candles/USDJPY/2024.parquet": {
    "bars": 1101,
@@ -139,10 +139,10 @@
    "to": 1767214800
   },
   "candles/USDJPY/2026.parquet": {
-   "bars": 5545,
+   "bars": 5546,
    "from": 1767290400,
-   "hash": "10d996f263e30451",
-   "to": 1796191200
+   "hash": "95689a4dba556fd0",
+   "to": 1796194800
   }
  },
  "source": "yahoo"
