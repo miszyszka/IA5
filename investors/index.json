@@ -6,12 +6,12 @@
    "capital": 10000.0,
    "pct": 10.0,
    "start": 1794328948,
-   "computedAt": 1797213550,
-   "dataTo": 1797210000,
-   "equity": 11326.6,
-   "return_pct": 13.266,
-   "closed": 32,
-   "open": 1,
+   "computedAt": 1797269753,
+   "dataTo": 1797267600,
+   "equity": 11319.21,
+   "return_pct": 13.192,
+   "closed": 33,
+   "open": 0,
    "strategies": [
     "RSI 2",
     "Powrót"
@@ -24,8 +24,8 @@
    "capital": 10000.0,
    "pct": 5.0,
    "start": 1796060440,
-   "computedAt": 1797213564,
-   "dataTo": 1797210000,
+   "computedAt": 1797269765,
+   "dataTo": 1797267600,
    "equity": 10000.0,
    "return_pct": 0.0,
    "closed": 0,
@@ -33,7 +33,7 @@
    "strategies": [
     "D4"
    ],
-   "errors": 0
+   "errors": 1
   }
  ]
 }
