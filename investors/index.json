@@ -6,17 +6,17 @@
    "capital": 10000.0,
    "pct": 10.0,
    "start": 1794328948,
-   "computedAt": 1798495325,
+   "computedAt": 1798497423,
    "dataTo": 1798495200,
-   "equity": 11441.02,
-   "return_pct": 14.41,
-   "closed": 38,
+   "equity": 11445.49,
+   "return_pct": 14.455,
+   "closed": 26,
    "open": 0,
    "strategies": [
     "RSI 2",
     "Powrót"
    ],
-   "errors": 0
+   "errors": 1
   },
   {
    "id": "vGMVgQpgc1nmlEXzoehb",
